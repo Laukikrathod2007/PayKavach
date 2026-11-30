@@ -2,47 +2,42 @@
 .DS_Store
 Thumbs.db
 
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-*.egg-info/
-dist/
-build/
-.eggs/
-
-# Node
-node_modules/
-npm-debug.log
-yarn-error.log
-.next/
-out/
-
-# IDE
+# Editors
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Environment variables
+# Python
+__pycache__/
+*.py[cod]
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.eggs/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+npm-debug.log
+yarn-error.log
+
+# Environment / secrets
 .env
 .env.local
 .env.*.local
 
-# Logs
+# Local data
+*.db
+*.sqlite
+
+# Logs & temp
 *.log
 logs/
-
-# Byte-compiled
-*.pyc
-
-# Temporary and Cache
 *.tmp
+tmp/
 ~WRL*
-tempo_js_cache/
-

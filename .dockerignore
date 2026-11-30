@@ -1,0 +1,13 @@
+.git
+.vscode
+tmp
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+**/.pytest_cache
+**/.venv
+**/.env
+**/*.db
+services/engine/backend/tests

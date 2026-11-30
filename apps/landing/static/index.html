@@ -1,0 +1,1073 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>PayKavach: Autonomous Payment Scam Interception</title><meta name="description" content="PayKavach is an autonomous AI multi-agent defense pipeline operating across 5 domains to intercept Authorized Push Payment (APP) scams before money moves."><meta name="author" content="Rachel, Veena, Matt, Veit, Devin, Nick"><meta property="og:title" content="PayKavach — Intercept Before It Reaches"><meta property="og:description" content="PayKavach is an autonomous AI multi-agent defense pipeline operating across 5 domains to intercept Authorized Push Payment (APP) scams before money moves."><meta property="og:image" content="https://images.ctfassets.net/wy06omns870e/1N7HDiIH03r2tB7VH5V03M/6b07f38770d2ac54e2e654ed086ca5d3/General_thumbnail.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="PayKavach — Intercept Before It Reaches"><meta property="og:type" content="website"><meta name="twitter:title" content="PayKavach — Intercept Before It Reaches"><meta name="twitter:description" content="PayKavach is an autonomous AI multi-agent defense pipeline operating across 5 domains to intercept Authorized Push Payment (APP) scams before money moves."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.ctfassets.net/wy06omns870e/1N7HDiIH03r2tB7VH5V03M/6b07f38770d2ac54e2e654ed086ca5d3/General_thumbnail.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" sizes="48x48" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/fonts/HB_Set/HBSetv0.96-Light.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/Pilat/Pilat-Book.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PayKavach","description":"Real-time UPI scam interception: multi-agent risk scoring, mule-account forensics and live voice/video guardians.","author":{"@type":"Person","name":"Laukik Rathod","url":"https://github.com/Laukikrathod2007"},"url":"https://github.com/Laukikrathod2007/build2026"}</script><link rel="stylesheet" href="/_astro/index.Cc_3WQvc.css"><style>._linkArrow_h5j1w_1,._linkArrow_h5j1w_1[class*=type\:]{align-items:center;gap:var(--spacing-8);color:inherit;cursor:pointer;text-decoration:none;display:inline-flex}._invert_h5j1w_11{color:var(--color-white)}._linkArrowIcon_h5j1w_15{flex-shrink:0}@media (width>=834px){._linkArrowIcon_h5j1w_15{transition:transform .2s ease-in-out}._linkArrow_h5j1w_1:hover ._linkArrowIcon_h5j1w_15{transform:translate(4px)}}._invert_h5j1w_11 ._linkArrowIcon_h5j1w_15{filter:brightness(0)invert()}
+._contentfulImageCrop_1eyz3_1{width:100%;display:block;overflow:hidden}._cropImage_1eyz3_7{object-fit:cover;object-position:center;width:100%;height:100%;display:block}._contentfulImage_1eyz3_1{width:100%;display:block}
+._imageTextOverlay_9kfdq_1{justify-content:flex-start;align-items:center;display:flex;position:relative}._backgroundImage_9kfdq_8{z-index:0;position:absolute;inset:0 16px}._backgroundImageAsset_9kfdq_14{object-fit:cover;width:100%;height:100%}._gridContainer_9kfdq_20,._gridLayout_9kfdq_25{z-index:1;position:relative}._content_9kfdq_30{gap:var(--spacing-gutter);flex-direction:column;block-size:642px;padding:64px 16px;display:flex}._rightPart_9kfdq_38{margin-block-start:auto}@media (width>=834px){._content_9kfdq_30{padding:0;padding-block:var(--space-d64);flex-direction:row;block-size:720px}._content_9kfdq_30>*{flex:1}}._headline_9kfdq_55,._bodyText_9kfdq_59{color:var(--color-white)}._newsletterForm_9kfdq_63{grid-template-columns:minmax(0,1fr) 44px;inline-size:100%;max-inline-size:none;display:grid}._emailInput_9kfdq_70{min-inline-size:0;padding-block:var(--spacing-16);padding-inline:0 var(--spacing-32);border:none;border-block-end:1px solid var(--color-white);color:var(--color-white);font-family:var(--font-primary);font-size:var(--font-size-b3);font-weight:var(--font-weight-regular);letter-spacing:.01em;background:0 0;border-radius:0;line-height:160%;display:block}._emailInput_9kfdq_70::placeholder{color:var(--color-white);opacity:.7}._emailInput_9kfdq_70:focus{border-block-end-color:var(--color-white);outline:none}._emailInput_9kfdq_70:disabled{opacity:.6}._submitButton_9kfdq_101{border:none;border-block-end:1px solid var(--color-white);color:var(--color-white);cursor:pointer;padding-block:var(--spacing-16);background:0 0;border-radius:0;justify-content:flex-end;align-items:center;padding-inline:0;display:flex}._submitButton_9kfdq_101:disabled{opacity:.6;cursor:not-allowed}._submitIcon_9kfdq_120{filter:brightness(0)invert();width:24px;height:24px;transition:transform .2s ease-in-out}._submitButton_9kfdq_101:hover ._submitIcon_9kfdq_120,._submitButton_9kfdq_101:focus-visible ._submitIcon_9kfdq_120{transform:translate(4px)}._newsletterSuccess_9kfdq_132{color:var(--color-white)}._newsletterError_9kfdq_136{color:var(--color-white);opacity:.8}
+._gridHeader_osd0a_1{max-width:560px;margin-block-end:var(--space-d48)}._gridHeader_osd0a_1 ._headerTitle_osd0a_6,._gridHeader_osd0a_1 ._headerText_osd0a_7{display:block}._headerText_osd0a_7{color:var(--color-gray-700)}._gridHeaderActions_osd0a_15{gap:var(--spacing-16);flex-wrap:wrap;margin-block-start:var(--spacing-32);display:flex}._isStrip_osd0a_22 ._gridHeader_osd0a_1{text-align:center;margin-inline:auto}._isStrip_osd0a_22 ._gridHeaderActions_osd0a_15{justify-content:center}._logosGrid_osd0a_31{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;display:grid}._logoCell_osd0a_37{padding:var(--spacing-16);aspect-ratio:2;justify-content:center;align-items:center;display:flex;position:relative}._logosGridHalf_osd0a_46 ._logoCell_osd0a_37{padding:var(--spacing-16)}._logoCell_osd0a_37:before{content:"";background:var(--color-gray-300);height:1px;position:absolute;top:0;left:8%;right:8%}._logoCell_osd0a_37:after{content:"";background:var(--color-gray-300);width:1px;position:absolute;top:12%;bottom:12%;left:0}._logoCell_osd0a_37:nth-child(-n+2):before,._logoCell_osd0a_37:nth-child(odd):after{content:none}._logoCell_osd0a_37 img{object-fit:contain;filter:grayscale()brightness(0);opacity:.8;width:70%;height:auto;max-height:42%;transition:opacity .2s;display:block}._logoCell_osd0a_37 ._logoImageCompact_osd0a_89{width:auto;max-width:70%;height:40%;max-height:none}._logoCell_osd0a_37 ._logoImageNarrowWordmark_osd0a_96{width:50%;max-width:78%;height:auto;max-height:none}._logoCell_osd0a_37:hover img{opacity:1}@media (width>=640px){._logosGrid_osd0a_31{grid-template-columns:repeat(3,minmax(0,1fr))}._logoCell_osd0a_37:nth-child(-n+2):before{content:""}._logoCell_osd0a_37:nth-child(-n+3):before{content:none}._logoCell_osd0a_37:nth-child(odd):after{content:""}._logoCell_osd0a_37:nth-child(3n+1):after{content:none}}@media (width>=1024px){._logoCell_osd0a_37{padding:var(--spacing-32)}._logosGridHalf_osd0a_46 ._logoCell_osd0a_37{padding:var(--spacing-24)}}@media (width>=1024px) and (width<=1199px){._isHalf_osd0a_140 ._logosGrid_osd0a_31{grid-template-columns:repeat(2,minmax(0,1fr))}._isHalf_osd0a_140 ._logoCell_osd0a_37:nth-child(-n+3):before{content:""}._isHalf_osd0a_140 ._logoCell_osd0a_37:nth-child(-n+2):before{content:none}._isHalf_osd0a_140 ._logoCell_osd0a_37:nth-child(3n+1):after{content:""}._isHalf_osd0a_140 ._logoCell_osd0a_37:nth-child(odd):after{content:none}}._stripContent_osd0a_161{text-align:center}._logoStripList_osd0a_165{align-items:center;gap:var(--spacing-32) var(--spacing-48);grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;display:grid}._stripItem_osd0a_173{width:100%}._stripItem_osd0a_173 img{object-fit:contain;filter:grayscale()brightness(0);opacity:.8;width:100%;max-width:140px;height:28px;margin-inline:auto;transition:opacity .2s;display:block}._stripItem_osd0a_173:hover img{opacity:1}@media (width>=640px){._logoStripList_osd0a_165{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (width>=1024px){._logoStripList_osd0a_165{gap:var(--spacing-40) var(--spacing-64);grid-template-columns:repeat(6,minmax(0,1fr))}._stripItem_osd0a_173 img{max-width:160px;height:32px}}
+._backdrop_jeizn_1{z-index:9000;padding:var(--spacing-24);background:#000000e0;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}._playerFrame_jeizn_12{aspect-ratio:16/9;background:#000;width:100%;max-width:min(1280px,177.778vh - 85.3333px);position:relative;overflow:hidden}._playerFrame_jeizn_12 iframe,._playerFrame_jeizn_12 video{background:#000;border:0;width:100%;height:100%;display:block}._closeButton_jeizn_30{top:var(--spacing-16);right:var(--spacing-16);z-index:10;cursor:pointer;background:#00000073;border:none;border-radius:50%;justify-content:center;align-items:center;width:36px;height:36px;transition:background .2s;display:flex;position:absolute}._closeButton_jeizn_30:hover{background:#000000b8}@media (width<=833px){._backdrop_jeizn_1{padding:0}._playerFrame_jeizn_12{max-width:100%}}
+._calloutVideo_kgzvh_1{flex-direction:column;display:flex}._calloutCaption_kgzvh_6{color:var(--color-gray-700)}._videoFrame_kgzvh_10{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden}._playButton_kgzvh_17{cursor:pointer;background:0 0;border:none;width:100%;height:100%;padding:0;display:block;position:relative;overflow:hidden}._thumbnail_kgzvh_29{width:100%;height:100%}._thumbnail_kgzvh_29 img{object-fit:cover;width:100%;height:100%;transition:transform .2s ease-in-out}._previewVideo_kgzvh_41{object-fit:cover;opacity:0;pointer-events:none;width:100%;height:100%;transition:opacity .6s ease-in-out,transform .2s ease-in-out;display:block;position:absolute;inset:0}._previewVideoActive_kgzvh_55{opacity:1}._videoFrame_kgzvh_10:hover ._thumbnail_kgzvh_29 img,._videoFrame_kgzvh_10:hover ._previewVideo_kgzvh_41{transform:scale(1.05)}._playIcon_kgzvh_64{pointer-events:none;background:#00000059;justify-content:center;align-items:center;display:flex;position:absolute;inset:0}._playIcon_kgzvh_64 img{filter:invert();width:24px;height:24px}
+</style><link rel="stylesheet" href="/_astro/Layout.CYu0A3dY.css"><style>._button_1wyxw_1,._button_1wyxw_1[class*=type\:]{padding:9px var(--spacing-24);cursor:pointer;justify-content:center;align-items:center;text-decoration:none;transition:opacity .2s;display:inline-flex}._buttonPrimary_1wyxw_12{background:var(--color-gray-1100);color:var(--color-white)}._buttonSecondary_1wyxw_17{background:var(--color-white);color:var(--color-gray-1100)}._button_1wyxw_1:hover{opacity:.8}._button_1wyxw_1:disabled{opacity:.6;cursor:not-allowed}
+</style><style id="paykavach-logo-styles">
+/* ─── Logo Display ─── */
+._headerLogo_aukpd_20 a { display: flex !important; align-items: center !important; text-decoration: none !important; }
+._headerLogo_aukpd_20 img { width: auto !important; height: 38px !important; max-width: 210px !important; object-fit: contain !important; }
+._footerLogoImg_cl0m3_63 { width: auto !important; height: 52px !important; max-width: 250px !important; object-fit: contain !important; }
+._mobileNavLogoImg_aukpd_521 { width: auto !important; height: 44px !important; max-width: 220px !important; object-fit: contain !important; }
+
+/* ─── Gold Accent Color Touches (matching #ff5a36 / #ff8a3d logo palette) ─── */
+/* Primary buttons — gold gradient */
+._buttonPrimary_1wyxw_12 {
+  background: linear-gradient(120deg, #ff5a36 0%, #ff8a3d 38%, #9a7bff 100%) !important;
+  color: #0a0a0f !important;
+  border: none !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 20px rgba(255,90,54,0.35) !important;
+  transition: all 0.25s ease !important;
+}
+._buttonPrimary_1wyxw_12:hover {
+  box-shadow: 0 6px 28px rgba(255,90,54,0.55) !important;
+  transform: translateY(-1px) !important;
+}
+/* Secondary buttons — gold border */
+._buttonSecondary_1wyxw_17 {
+  border-color: rgba(255,90,54,0.4) !important;
+  color: #ff5a36 !important;
+  transition: all 0.25s ease !important;
+}
+._buttonSecondary_1wyxw_17:hover {
+  border-color: #ff5a36 !important;
+  background: rgba(255,90,54,0.06) !important;
+}
+/* Feature list accent dots / icons */
+._featureItemIcon_1wyxw_1, ._icon_1wyxw_1 { color: #ff5a36 !important; }
+/* Section headers — subtle gold underline */
+._headerTitle_osd0a_6::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5a36, #9a7bff);
+  margin-top: 12px;
+  border-radius: 2px;
+}
+/* Logo wall cells — hover gold glow */
+._logoCell_osd0a_37 {
+  transition: all 0.2s ease !important;
+}
+._logoCell_osd0a_37:hover {
+  background: rgba(255,90,54,0.04) !important;
+}
+/* Footer gold accent */
+._footerSectionTitle_cl0m3_1 { color: #ff5a36 !important; }
+
+/* ─── Bigger logo wall cells ─── */
+._logosGrid_osd0a_31 ._logoCell_osd0a_37 {
+  padding: 28px 20px !important;
+  min-height: 100px !important;
+}
+._logoImageCompact_osd0a_89 {
+  width: 130px !important;
+  height: auto !important;
+  max-height: 56px !important;
+  filter: grayscale(1) brightness(0) !important;
+  opacity: 0.75 !important;
+  transition: opacity 0.2s ease !important;
+  object-fit: contain !important;
+}
+._logoCell_osd0a_37:hover ._logoImageCompact_osd0a_89 {
+  opacity: 1 !important;
+  filter: grayscale(0) brightness(1) !important;
+}
+
+/* ─── Hero Headline & Structure (Ebury-style structured typography) ─── */
+._heroHeadline_golzh_59 {
+  font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.12 !important;
+  font-size: clamp(2.4rem, 4.6vw, 3.9rem) !important;
+  color: #0b0f2e !important;
+  max-width: 580px !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+  text-wrap: balance !important;
+}
+._heroDescription_golzh_63 {
+  font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif) !important;
+  font-size: clamp(1rem, 1.2vw, 1.125rem) !important;
+  line-height: 1.65 !important;
+  color: #4b5563 !important;
+  max-width: 480px !important;
+  margin-bottom: 34px !important;
+  font-weight: 450 !important;
+}
+._heroBanner_148bq_1 {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(6, 27, 49, 0.12) !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #0b0f2e !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 24px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+._heroBanner_148bq_1:hover {
+  background: #ffffff !important;
+  border-color: #ff5a36 !important;
+  box-shadow: 0 4px 14px rgba(255, 90, 54, 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+._heroBannerIndicator_148bq_15 {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background-color: #ff5a36 !important;
+  box-shadow: 0 0 6px #ff5a36 !important;
+  flex-shrink: 0 !important;
+}
+._landingHeroBottom_golzh_29 {
+  display: none !important;
+}
+
+/* ─── Splash / Page-Load Animation ─── */
+#pk-splash {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0f;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#pk-splash.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+#pk-splash-logo {
+  width: 100px;
+  height: 100px;
+  animation: pkLogoReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+#pk-splash-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: pkFadeUp 0.6s ease 0.5s forwards;
+  opacity: 0;
+}
+#pk-splash-wordmark span:first-child {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+#pk-splash-wordmark span:last-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ff5a36;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+#pk-splash-bar {
+  width: 200px;
+  height: 2px;
+  background: #1a1a2e;
+  border-radius: 2px;
+  overflow: hidden;
+  animation: pkFadeUp 0.5s ease 0.7s forwards;
+  opacity: 0;
+}
+#pk-splash-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff5a36, #9a7bff);
+  animation: pkBarFill 1s ease 0.8s forwards;
+  border-radius: 2px;
+}
+#pk-splash-dots {
+  display: flex;
+  gap: 6px;
+  animation: pkFadeUp 0.5s ease 0.9s forwards;
+  opacity: 0;
+}
+#pk-splash-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff5a36;
+  animation: pkDotPulse 1.2s ease infinite;
+}
+#pk-splash-dots span:nth-child(2) { animation-delay: 0.2s; }
+#pk-splash-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Gold orbit ring around splash logo */
+#pk-splash-orbit {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1.5px solid rgba(255,90,54,0.3);
+  border-radius: 50%;
+  animation: pkOrbitSpin 2s linear infinite, pkFadeUp 0.4s ease 0.2s forwards;
+  opacity: 0;
+}
+#pk-splash-orbit::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #ff5a36;
+  border-radius: 50%;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px #ff5a36;
+}
+
+@keyframes pkLogoReveal {
+  from { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes pkFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pkBarFill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+@keyframes pkDotPulse {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%           { transform: scale(1); opacity: 1; }
+}
+@keyframes pkOrbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+</style>
+
+<!-- PayKavach Page Load Splash Animation -->
+<script>
+(function() {
+  // Inject splash DOM before body renders
+  document.addEventListener('DOMContentLoaded', function() {
+    var splash = document.createElement('div');
+    splash.id = 'pk-splash';
+    splash.innerHTML = `
+      <div id="pk-splash-orbit"></div>
+      <img id="pk-splash-logo" src="/images/paykavach-icon.png" alt="PayKavach" />
+      <div id="pk-splash-wordmark">
+        <span>PayKavach</span>
+        <span>Autonomous AI Payment Defense</span>
+      </div>
+      <div id="pk-splash-bar"><div id="pk-splash-bar-fill"></div></div>
+      <div id="pk-splash-dots"><span></span><span></span><span></span></div>
+    `;
+    document.body.insertBefore(splash, document.body.firstChild);
+    // Dismiss after 2.2s
+    setTimeout(function() { splash.classList.add('hidden'); }, 2200);
+    setTimeout(function() { splash.remove(); }, 2900);
+  });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/pk/premium.css">
+</head><body><script>
+(function() {
+  var PREFIX = 'flag_';
+  var COOKIE = 'tempo_flags';
+  var MAX_AGE = 86400;
+
+  // 1. Read existing cookie
+  var sticky = {};
+  var match = document.cookie.match(/(?:^|;\s*)tempo_flags=([^;]*)/);
+  if (match) {
+    try { sticky = JSON.parse(decodeURIComponent(match[1])); } catch(e) {}
+  }
+
+  // 2. Parse query string flags
+  var params = new URLSearchParams(window.location.search);
+  var fromQuery = {};
+  var hasQuery = false;
+  params.forEach(function(val, key) {
+    if (key.indexOf(PREFIX) === 0) {
+      fromQuery[key.slice(PREFIX.length)] = val === 'true';
+      hasQuery = true;
+    }
+  });
+
+  // 3. Merge (query wins) and persist if query params present
+  var flags = Object.assign({}, sticky, fromQuery);
+  if (hasQuery) {
+    document.cookie = COOKIE + '=' + encodeURIComponent(JSON.stringify(flags))
+      + ';path=/;max-age=' + MAX_AGE + ';samesite=lax';
+  }
+})();
+</script><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!="symbol"?s+"":s,c);var E=new Set(["__proto__","constructor","prototype"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(t)),5:t=>new Set(c(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in a?a[p](e):void 0},c=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let r=this.querySelectorAll("astro-slot"),n={},d=this.querySelectorAll("template[data-astro-template]");for(let o of d){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of r){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let i=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(i+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${i}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),r.disconnect(),this.childrenConnectedCallback()},r=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});r.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let r=new URL(e,document.baseURI);return r.searchParams.set("astro-retry",Date.now().toString()),r.toString()}async importWithRetry(e){try{return await import(e)}catch(r){return await new Promise(n=>setTimeout(n,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let r=this.getAttribute("component-url"),n=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:r}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${r}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),r=this.getAttribute("client");if(Astro[r]===void 0){window.addEventListener(`astro:${r}`,()=>this.start(),{once:!0});return}try{await Astro[r](async()=>{let n=this.getAttribute("renderer-url");try{let[d,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),n?this.importWithRetry(n):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=d;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=d[h]}return this.hydrator=u,this.hydrate}catch(d){return this.handleHydrationError(d),()=>{}}},e,this)}catch(n){this.handleHydrationError(n)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><div class="astro-static-island" style="display:contents"><header class="pk-header" id="pk-header">
+  <div class="pk-header-inner">
+    <a class="pk-logo" href="/" aria-label="PayKavach home">
+      <img src="/images/paykavach-logo.png" alt="" width="34" height="34" />
+      <b>Pay<i>Kavach</i></b>
+    </a>
+
+    <nav class="pk-nav" aria-label="Main navigation">
+      <!-- Product -->
+      <div class="pk-nav-item">
+        <button class="pk-nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Product
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="pk-mega" role="menu">
+          <div class="pk-mega-main">
+            <p class="pk-mega-label">product</p>
+            <a class="pk-mega-card" href="/main/">
+              <strong>Payment Interception</strong>
+              <span>Stop scams before the PIN screen</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true"><use href="#pk-art-intercept"/></svg>
+            </a>
+            <a class="pk-mega-card" href="/main/">
+              <strong>Multi-Agent Risk Engine</strong>
+              <span>Intent, transaction and mule agents in parallel</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true"><use href="#pk-art-agents"/></svg>
+            </a>
+            <a class="pk-mega-card" href="#pk-voice">
+              <strong>Voice Guardian</strong>
+              <span>Deepgram speech-to-text, Hindi + English</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true"><use href="#pk-art-voice"/></svg>
+            </a>
+            <a class="pk-mega-card" href="/universe/">
+              <strong>Intelligence Universe</strong>
+              <span>Explore the mule network in 3D</span>
+              <svg viewBox="0 0 220 92" aria-hidden="true"><use href="#pk-art-graph"/></svg>
+            </a>
+          </div>
+          <div class="pk-mega-side">
+            <p class="pk-mega-label">platform</p>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h3l2-5 2 10 2-5h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>SOC Console</strong><span>Live decisions and traces</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 6h4M6 9h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><div><strong>Hash-chained Audit</strong><span>Tamper-evident decision log</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><div><strong>Cognitive Dwell Gate</strong><span>Break the scammer's urgency</span></div></a>
+            <hr />
+            <p class="pk-mega-label">rails</p>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><b style="font:700 10px/1 var(--pk-mono)">UPI</b></span><div><strong>UPI &amp; NPCI switch</strong><span>Recipient lookup + pay</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.4"/></svg></span><div><strong>Cards &amp; Net banking</strong><span>3-D Secure and payee cooling-off</span></div></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solutions -->
+      <div class="pk-nav-item">
+        <button class="pk-nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Solutions
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="pk-mega" role="menu">
+          <div class="pk-mega-main">
+            <p class="pk-mega-label">by scam type</p>
+            <a class="pk-mega-card" href="/main/"><strong>Digital arrest</strong><span>Fake police / CBI extortion</span></a>
+            <a class="pk-mega-card" href="/main/"><strong>Mule syndicates</strong><span>Rapid pass-through drains</span></a>
+            <a class="pk-mega-card" href="/main/"><strong>KYC &amp; refund traps</strong><span>Impersonated banks and brands</span></a>
+            <a class="pk-mega-card" href="/main/"><strong>Task &amp; investment scams</strong><span>Deposit-to-withdraw traps</span></a>
+          </div>
+          <div class="pk-mega-side">
+            <p class="pk-mega-label">by team</p>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 3 4v4c0 3 2.2 5 5 6 2.8-1 5-3 5-6V4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><div><strong>Fraud &amp; risk</strong><span>Decisions with evidence</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 5 2 8l3 3M11 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Engineering</strong><span>REST + MCP tools</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 13V7m5 6V3m5 10V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><div><strong>Compliance</strong><span>SAR-ready audit trail</span></div></a>
+            <hr />
+            <p class="pk-mega-label">by industry</p>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 6h12L8 2zM3 6v6m3.3-6v6m3.4-6v6M13 6v6M2 13h12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span><div><strong>Banks</strong><span>Core banking forensics</span></div></a>
+            <a class="pk-mega-row" href="/main/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="4" y="1.8" width="8" height="12.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><div><strong>Payment apps</strong><span>In-app interception</span></div></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developers -->
+      <div class="pk-nav-item">
+        <button class="pk-nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">Developers
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="pk-mega pk-mega-sm" role="menu">
+          <div class="pk-mega-main" style="grid-template-columns:1fr">
+            <p class="pk-mega-label">build</p>
+            <a class="pk-mega-row" href="/docs"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2h6l3 3v9H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><div><strong>Engine API</strong><span>OpenAPI reference</span></div></a>
+            <a class="pk-mega-row" href="/guardian/docs"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><div><strong>Guardian API</strong><span>Agents, voice, TruGen, Vapi</span></div></a>
+          </div>
+          <div class="pk-mega-side">
+            <p class="pk-mega-label">resources</p>
+            <a class="pk-mega-row" href="https://github.com/Laukikrathod2007/build2026"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 0 0-2 12.7c.3 0 .4-.2.4-.4v-1.3c-1.8.4-2.2-.8-2.2-.8-.3-.8-.7-1-.7-1-.6-.4 0-.4 0-.4.7 0 1 .7 1 .7.6 1 1.6.7 2 .5 0-.4.2-.7.4-.9-1.4-.2-3-.7-3-3.2 0-.7.3-1.3.7-1.7-.1-.2-.3-.9 0-1.8 0 0 .6-.2 1.8.7a6 6 0 0 1 3.2 0c1.2-.9 1.8-.7 1.8-.7.3.9.1 1.6 0 1.8.4.4.7 1 .7 1.7 0 2.5-1.5 3-3 3.2.2.2.4.6.4 1.2v1.8c0 .2.1.4.4.4A6.5 6.5 0 0 0 8 1.5" fill="currentColor"/></svg></span><div><strong>GitHub</strong><span>Source code</span></div></a>
+            <a class="pk-mega-row" href="/about/"><span class="pk-ico"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5h0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Engine overview</strong><span>Scenarios and tiers</span></div></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="pk-nav-link" href="/universe/">3D Universe</a>
+      <a class="pk-nav-link" href="#pk-voice">Voice</a>
+    </nav>
+
+    <div class="pk-actions">
+      <a class="pk-btn pk-btn-ghost" href="/universe/">Explore graph</a>
+      <a class="pk-btn pk-btn-primary" href="/main/">Launch app <kbd>L</kbd></a>
+    </div>
+    <button class="pk-burger" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="pk-mobile">
+    <p class="pk-mega-label">product</p>
+    <a href="/main/">Payment Interception</a>
+    <a href="/main/">Multi-Agent Risk Engine</a>
+    <a href="#pk-voice">Voice Guardian</a>
+    <a href="/universe/">Intelligence Universe</a>
+    <p class="pk-mega-label">developers</p>
+    <a href="/docs">Engine API</a>
+    <a href="/guardian/docs">Guardian API</a>
+    <a href="https://github.com/Laukikrathod2007/build2026">GitHub</a>
+    <a class="pk-btn pk-btn-primary" style="margin-top:10px;justify-content:center" href="/main/">Launch app</a>
+  </div>
+
+  <!-- Isometric line art for the mega-menu cards -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="pk-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#c9cbd8"/></pattern>
+      <g id="pk-art-intercept">
+        <rect width="220" height="92" fill="url(#pk-dots)"/>
+        <g fill="#fff" stroke="#0b0f2e" stroke-width="1.2">
+          <path d="M18 40l34-14 34 14-34 14z"/><path d="M134 40l34-14 34 14-34 14z"/>
+        </g>
+        <path d="M86 40h48" stroke="#0b0f2e" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g fill="#fff" stroke="#ff5a36" stroke-width="1.4"><path d="M92 62l18-8 18 8-18 8z"/></g>
+        <path d="M110 40v14" stroke="#ff5a36" stroke-width="1.4"/>
+        <text x="52" y="43" font-family="IBM Plex Mono,monospace" font-size="7" text-anchor="middle" fill="#0b0f2e">payer</text>
+        <text x="168" y="43" font-family="IBM Plex Mono,monospace" font-size="7" text-anchor="middle" fill="#0b0f2e">payee</text>
+        <text x="110" y="65" font-family="IBM Plex Mono,monospace" font-size="6.5" text-anchor="middle" fill="#ff5a36">hold</text>
+      </g>
+      <g id="pk-art-agents">
+        <rect width="220" height="92" fill="url(#pk-dots)"/>
+        <g fill="#fff" stroke="#0b0f2e" stroke-width="1.2"><path d="M20 24l28-11 28 11-28 11z"/><path d="M20 50l28-11 28 11-28 11z"/><path d="M20 76l28-11 28 11-28 11z"/></g>
+        <path d="M76 24c30 0 30 26 60 26M76 50h60M76 76c30 0 30-26 60-26" fill="none" stroke="#0b0f2e" stroke-width="1"/>
+        <g fill="#fff" stroke="#6d4cff" stroke-width="1.5"><path d="M136 50l30-12 30 12-30 12z"/></g>
+        <text x="166" y="53" font-family="IBM Plex Mono,monospace" font-size="7" text-anchor="middle" fill="#6d4cff">policy</text>
+      </g>
+      <g id="pk-art-voice">
+        <rect width="220" height="92" fill="url(#pk-dots)"/>
+        <g stroke="#0b0f2e" stroke-width="2" stroke-linecap="round">
+          <path d="M40 46v0M50 38v16M60 30v32M70 40v12M80 24v44M90 34v24M100 42v8"/>
+        </g>
+        <g stroke="#ff5a36" stroke-width="2" stroke-linecap="round"><path d="M110 36v20M120 28v36M130 40v12"/></g>
+        <rect x="142" y="30" width="62" height="32" rx="6" fill="#fff" stroke="#0b0f2e" stroke-width="1.2"/>
+        <text x="173" y="44" font-family="IBM Plex Mono,monospace" font-size="6.5" text-anchor="middle" fill="#0b0f2e">"police fine"</text>
+        <text x="173" y="54" font-family="IBM Plex Mono,monospace" font-size="6.5" text-anchor="middle" fill="#ff5a36">scam: 95</text>
+      </g>
+      <g id="pk-art-graph">
+        <rect width="220" height="92" fill="url(#pk-dots)"/>
+        <g stroke="#0b0f2e" stroke-width="0.9" fill="none">
+          <path d="M60 46l40-22 40 22-40 22zM100 24v44M60 46h80"/><path d="M140 46l30-16M140 46l30 16M60 46l-30-16M60 46l-30 16"/>
+        </g>
+        <g fill="#fff" stroke="#0b0f2e" stroke-width="1.1"><circle cx="60" cy="46" r="4"/><circle cx="100" cy="24" r="4"/><circle cx="100" cy="68" r="4"/><circle cx="30" cy="30" r="3"/><circle cx="30" cy="62" r="3"/><circle cx="170" cy="30" r="3"/><circle cx="170" cy="62" r="3"/></g>
+        <circle cx="140" cy="46" r="6" fill="#ff5a36"/>
+      </g>
+    </defs>
+  </svg>
+</header><!--astro:end--></div><canvas id="gl" data-astro-cid-lcdefpme></canvas><main id="app" data-astro-cid-lcdefpme><div data-section="intro" class="space:d420" data-astro-cid-lcdefpme><div class="astro-static-island" style="display:contents"><section class="_landingHero_golzh_1"><div class="grid-container _heroContainer_golzh_16"><div class="_landingHeroInner_golzh_22"><div class="_heroContent_golzh_54"><div class="space:d24"><a href="#pk-voice" class="type:button _heroBanner_148bq_1"><span class="_heroBannerIndicator_148bq_15"></span>New: Voice Guardian with Deepgram ↗<img src="/images/icons/arrow_linkout.svg" alt="" aria-hidden="true" class="icon:24 _heroBannerArrow_148bq_22"/></a></div><h1 class="type:h1 _heroHeadline_golzh_59 space:d72">Autonomous defense built for <span class="pk-grad-text">real-time payment networks</span></h1><p class="type:b2 _heroDescription_golzh_63 space:d60">Intercept Authorized Push Payment (APP) fraud across UPI, FedNow, and core banking before money moves — with zero customer checkout friction.</p><nav class="_heroLinks_golzh_40" aria-label="Hero actions"><a href="/main/" class="type:button _button_1wyxw_1 _buttonPrimary_1wyxw_12" data-analytics-cta="primary" data-analytics-cta-text="Get started" data-analytics-location="hero">Try Payment Simulator</a><a href="/universe/" class="type:button _linkArrow_h5j1w_1" data-analytics-cta="with-arrow" data-analytics-cta-text="Explore the graph" data-analytics-location="hero">Explore the 3D graph<img src="/images/icons/arrow_right.svg" alt="" aria-hidden="true" class="icon:24 _linkArrowIcon_h5j1w_15"/></a></nav></div></div></div></section><!--astro:end--></div></div><div class="page-sections" data-astro-cid-lcdefpme><div data-section="animation-1" class="landing-module-text" data-astro-cid-lcdefpme><section class="_moduleText_9taos_1 _vertical_9taos_29" data-layout="vertical"><div class="grid-container"><div class="grid-layout"><div class="_moduleTextCol_9taos_23 col-6 md:col-8 lg:col-8"><h2 class="type:h2 space:d64">Purpose-built for Authorized Push Payment (APP) Scams</h2><p class="type:b2 _moduleTextBody_9taos_13 space:d32">Traditional fraud engines only check stolen card credentials or account takeover. When victims are manipulated into voluntarily completing payments themselves, legacy rules are completely blind. PayKavach analyzes payment memos, NLP urgency signals, mule graph networks, and cognitive stress in under 200ms.</p><div class="_moduleTextLinks_9taos_17"><a href="/main/" class="type:button _button_1wyxw_1 _buttonPrimary_1wyxw_12" data-analytics-cta="primary" data-analytics-cta-text="Explore architecture">Explore Architecture &rarr;</a></div></div></div></div></section></div><div data-section="animation-2" class="landing-module-logo-wall" data-astro-cid-lcdefpme><section class="_isHalf_osd0a_140"><div class="grid-container"><div class="grid-layout"><div class=" col-6 md:col-8 lg:col-6"><div class="_gridHeader_osd0a_1"><h2 class="_headerTitle_osd0a_6 type:h2 space:d64">Built on the infrastructure that powers real-time payments</h2><p class="_headerText_osd0a_7 type:b2">PayKavach integrates across payment rails, AI agent frameworks, and compliance standards — intercepting fraud across every layer of the modern financial stack.</p><nav class="_gridHeaderActions_osd0a_15" aria-label="Logo wall actions"><a href="#" class="type:button _button_1wyxw_1 _buttonSecondary_1wyxw_17">Explore the architecture &rarr;</a></nav></div><ul class="_logosGrid_osd0a_31 _logosGridHalf_osd0a_46"><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/upi-npci.svg" alt="UPI / NPCI" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/fednow.svg" alt="FedNow" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/swift-iso20022.svg" alt="SWIFT ISO 20022" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/fps-uk.svg" alt="FPS Faster Payments UK" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/lightgbm.svg" alt="LightGBM" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/langgraph.svg" alt="LangGraph" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/fastmcp.svg" alt="FastMCP" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/vapi-ai.svg" alt="Vapi AI" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/trugen.svg" alt="TruGen" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/intent-nlp.svg" alt="Intent NLP" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/mule-graph.svg" alt="Mule Graph" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/dwell-gate.svg" alt="Dwell Gate" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/sha256-audit.svg" alt="SHA-256 Audit Trail" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/fincen-sar.svg" alt="FinCEN SAR" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/rbi-framework.svg" alt="RBI Cyber Directive" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/pci-dss.svg" alt="PCI-DSS v4.0" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/iso27001.svg" alt="ISO 27001" width="100" height="34" loading="lazy"/></li><li class="_logoCell_osd0a_37"><img class="_logoImageCompact_osd0a_89" src="/content/partners/policy-gate.svg" alt="Policy Gatekeeper" width="100" height="34" loading="lazy"/></li></ul></div></div></div></section></div><div data-section="animation-3" class="landing-module-feature-list" data-astro-cid-lcdefpme><script>(()=>{var a=(s,i,o)=>{let r=async()=>{await(await s())()},t=typeof i.value=="object"?i.value:void 0,c={rootMargin:t==null?void 0:t.rootMargin},n=new IntersectionObserver(e=>{for(let l of e)if(l.isIntersecting){n.disconnect(),r();break}},c);for(let e of o.children)n.observe(e)};(self.Astro||(self.Astro={})).visible=a;window.dispatchEvent(new Event("astro:visible"));})();</script><div class="astro-static-island" style="display:contents"><section><div class="grid-container"><div class="grid-layout"><div class="col-6 md:col-8 lg:col-6"><h2 class="type:h2 space:d64">Performant &amp; Explainable Multi-Agent Defense Pipeline</h2></div></div><div class="grid-layout"><div class="_featuresCol_70sbr_1 col-6 md:col-4 lg:col-4"></div></div></div></section><!--astro:end--></div></div></div><!-- PayKavach Customer Journey Touchpoints Section (Matching media_1789188728892.png) -->
+<div data-section="paykavach-journey" style="background: transparent; border-top: 1px solid #e5e7eb; padding: 72px 0 80px; width: 100%; position: relative; z-index: 10;">
+  <div class="grid-container" style="max-width: 1280px; width: 100%; margin: 0 auto; padding-inline: 24px; box-sizing: border-box;">
+
+    <!-- Top Horizontal Timeline Line with Arrow -->
+    <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 56px; width: 100%;">
+      <div style="flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #ef4444);"></div>
+      <span style="font-size: 14.5px; font-weight: 700; color: #475563; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.01em; white-space: nowrap;">
+        Protect every touchpoint along your customer journey
+      </span>
+      <div style="flex: 1; height: 1px; background: #ef4444; position: relative;">
+        <!-- Right arrow head -->
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="position: absolute; right: 0; top: -5.5px;">
+          <path d="M2 1.5L9 6L2 10.5" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 5 Horizontal Touchpoint Columns -->
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; width: 100%; box-sizing: border-box;">
+
+      <!-- Stage 1: Onboarding -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start;">
+        <!-- Icon: User profile with plus badge -->
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-start;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 18c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z"/>
+            <path d="M4 28c0-5.333 4-8 12-8s12 2.667 12 8"/>
+            <circle cx="25" cy="7" r="4" fill="#f5f4f0" stroke="#ef4444" stroke-width="1.75"/>
+            <path d="M25 5v4M23 7h4"/>
+          </svg>
+        </div>
+        <h4 style="font-size: 19px; font-weight: 800; color: #0b0f2e; margin: 16px 0 10px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.02em;">
+          Onboarding
+        </h4>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #64748b; margin: 0; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
+          Detect unusual sign-up behavior like synthetic identity generation, credential stuffing, or using emulators and automated scripts.
+        </p>
+      </div>
+
+      <!-- Stage 2: Underwriting / Account Linking -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start;">
+        <!-- Icon: Credit card with check / edit -->
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-start;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="26" height="18" rx="3"/>
+            <line x1="3" y1="12" x2="29" y2="12"/>
+            <path d="M8 18h6"/>
+            <circle cx="23" cy="22" r="5" fill="#f5f4f0" stroke="#ef4444" stroke-width="1.75"/>
+            <path d="M21 22l1.5 1.5 3-3"/>
+          </svg>
+        </div>
+        <h4 style="font-size: 19px; font-weight: 800; color: #0b0f2e; margin: 16px 0 10px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.02em;">
+          Underwriting
+        </h4>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #64748b; margin: 0; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
+          Make smarter credit and risk decisioning workflows using flexible multi-agent policies with sub-200ms rapid deployment.
+        </p>
+      </div>
+
+      <!-- Stage 3: Login & Session -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start;">
+        <!-- Icon: Chat bubble with padlock -->
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-start;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h24v14H16l-6 4v-4H4V6z"/>
+            <rect x="12" y="10" width="8" height="6" rx="1.5" fill="#f5f4f0"/>
+            <path d="M14 10V8a2 2 0 114 0v2"/>
+          </svg>
+        </div>
+        <h4 style="font-size: 19px; font-weight: 800; color: #0b0f2e; margin: 16px 0 10px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.02em;">
+          Login
+        </h4>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #64748b; margin: 0; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
+          Spot suspicious logins from unknown locations, remote desktop access tools (AnyDesk), or active scam phone call coercion.
+        </p>
+      </div>
+
+      <!-- Stage 4: Payment Activity -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start;">
+        <!-- Icon: Banknote / payment transfer -->
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-start;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="26" height="16" rx="3"/>
+            <circle cx="16" cy="15" r="4"/>
+            <path d="M7 11h.01M25 19h.01"/>
+          </svg>
+        </div>
+        <h4 style="font-size: 19px; font-weight: 800; color: #0b0f2e; margin: 16px 0 10px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.02em;">
+          Payment Activity
+        </h4>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #64748b; margin: 0; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
+          Catch high-velocity transfers, memo urgency signals, rapid payee account velocity spikes, and abnormal UPI rails deviations.
+        </p>
+      </div>
+
+      <!-- Stage 5: Account Activity -->
+      <div style="display: flex; flex-direction: column; align-items: flex-start;">
+        <!-- Icon: Wand / sparkles / radar -->
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-start;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#ef4444" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20L25 7l-3-3L9 17l-1 4 4-1z"/>
+            <path d="M18 4l1-2 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+            <path d="M6 12l.7-1.3L8 10l-1.3-.7L6 8l-.7 1.3L4 10l1.3.7L6 12z"/>
+          </svg>
+        </div>
+        <h4 style="font-size: 19px; font-weight: 800; color: #0b0f2e; margin: 16px 0 10px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif); letter-spacing: -0.02em;">
+          Account Activity
+        </h4>
+        <p style="font-size: 13.5px; line-height: 1.6; color: #64748b; margin: 0; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);">
+          Detect abnormal post-transfer user behavior, instant fan-out money mule cashouts, and coordinated syndicate withdrawal rings.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- PayKavach Methodology Section -->
+<div data-section="paykavach-methodology" style="background: transparent; width: 100%; position: relative; z-index: 10;">
+<section style="padding: 96px 0 80px; font-family: var(--font-primary, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); width: 100%;">
+  <div class="grid-container" style="max-width: 1280px; width: 100%; margin: 0 auto; padding-inline: 24px; box-sizing: border-box;">
+
+    <!-- Section label -->
+    <div style="text-align: center; margin-bottom: 12px;">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #ff5a36; font-family: 'JetBrains Mono', monospace;">Methodology</span>
+    </div>
+    <h2 style="text-align: center; font-size: clamp(1.85rem, 3.8vw, 3rem); font-weight: 800; color: #0b0f2e; margin: 0 0 14px; letter-spacing: -0.03em; line-height: 1.15;">
+      How PayKavach Intercepts Every Scam
+    </h2>
+    <p style="text-align: center; font-size: 16px; color: #4b5563; max-width: 620px; margin: 0 auto 44px; line-height: 1.65;">
+      A 5-domain autonomous pipeline — from real-time ingestion to SHA-256 SAR compliance — operating in under 200ms.
+    </p>
+
+    <!-- Tab Navigation — 4 tabs perfectly in one single row -->
+    <div id="osc-tab-nav" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 auto 36px; background: rgba(11,15,46,0.06); border-radius: 12px; padding: 5px; max-width: 900px; width: 100%; box-sizing: border-box;">
+      <button onclick="setOscilarTab(0)" id="osc-tab-0"
+        style="padding: 12px 10px; font-size: 13.5px; font-weight: 700; border-radius: 8px; cursor: pointer; border: none; background: #0b0f2e; color: #ff5a36; transition: all 0.2s ease; font-family: inherit; letter-spacing: 0.01em; white-space: nowrap; text-align: center;">
+        Onboarding &amp; Ingestion
+      </button>
+      <button onclick="setOscilarTab(1)" id="osc-tab-1"
+        style="padding: 12px 10px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; border: none; background: transparent; color: #6b7280; transition: all 0.2s ease; font-family: inherit; white-space: nowrap; text-align: center;">
+        ML Risk Scoring
+      </button>
+      <button onclick="setOscilarTab(2)" id="osc-tab-2"
+        style="padding: 12px 10px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; border: none; background: transparent; color: #6b7280; transition: all 0.2s ease; font-family: inherit; white-space: nowrap; text-align: center;">
+        Multi-Agent Fraud
+      </button>
+      <button onclick="setOscilarTab(3)" id="osc-tab-3"
+        style="padding: 12px 10px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; border: none; background: transparent; color: #6b7280; transition: all 0.2s ease; font-family: inherit; white-space: nowrap; text-align: center;">
+        Compliance &amp; SAR
+      </button>
+    </div>
+
+    <!-- Main panel — full width white card -->
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 30px rgba(6,27,49,0.06); width: 100%; box-sizing: border-box;">
+
+      <!-- Gold top accent line -->
+      <div style="height: 3px; background: linear-gradient(90deg, #ff5a36, #ff8a3d, #9a7bff); width: 100%;"></div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.08fr 56px; gap: 0; min-height: 480px;">
+
+        <!-- LEFT: Copy panel -->
+        <div style="padding: 48px 44px; border-right: 1px solid #f0f0ee; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
+
+          <div>
+            <!-- Step indicator -->
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+              <span id="osc-step-num" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #ff5a36; letter-spacing: 0.05em;">01</span>
+              <div style="width: 44px; height: 2px; background: #e5e7eb; position: relative; overflow: hidden; border-radius: 1px;">
+                <div id="osc-step-bar" style="position: absolute; top:0; left:0; width: 100%; height: 100%; background: #ff5a36;"></div>
+              </div>
+            </div>
+
+            <!-- Headline -->
+            <h3 id="osc-headline" style="font-size: clamp(1.6rem, 2.5vw, 2.25rem); font-weight: 800; color: #0b0f2e; line-height: 1.22; margin: 0 0 18px; letter-spacing: -0.025em; font-family: inherit;">
+              Make faster, smarter and safer payment onboarding decisions.
+            </h3>
+
+            <!-- Body text -->
+            <p id="osc-desc" style="font-size: 15px; color: #4b5563; line-height: 1.7; margin: 0 0 32px; max-width: 460px; font-family: inherit;">
+              Intercept high-risk payment payloads with confidence. Increase your detection rates while simultaneously reducing false positives, user experience friction, and APP scam fraud.
+            </p>
+
+            <!-- CTA -->
+            <a id="osc-cta-btn" href="/main/"
+              style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; background: #0b0f2e; color: #ffffff; font-weight: 700; font-size: 14px; border-radius: 999px; text-decoration: none; transition: all 0.2s ease; font-family: inherit; border: 1.5px solid #0b0f2e; box-shadow: 0 2px 10px rgba(6,27,49,0.15);">
+              <span id="osc-cta-text">Try Simulator</span>
+              <span style="color: #ff5a36;">→</span>
+            </a>
+          </div>
+
+          <!-- Sub-links -->
+          <div style="padding-top: 28px; margin-top: 28px; border-top: 1px solid #f0f0ee;">
+            <div id="osc-sub-title" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px;">
+              Explore ingestion methodology for:
+            </div>
+            <div id="osc-sub-links" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; font-weight: 600; font-family: inherit;">
+              <a href="/main/" style="color: #0b0f2e; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <span style="color: #ff5a36; font-size: 10px;">▶</span>Real-Time UPI Rails
+              </a>
+              <a href="/main/" style="color: #0b0f2e; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <span style="color: #ff5a36; font-size: 10px;">▶</span>FedNow &amp; Core Banking APIs
+              </a>
+              <a href="/main/" style="color: #0b0f2e; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <span style="color: #ff5a36; font-size: 10px;">▶</span>High-Velocity Mule Interception
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CENTER: Workflow diagram panel -->
+        <div style="padding: 40px 36px; background: #fafafa; border-right: 1px solid #f0f0ee; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
+
+          <!-- AI prompt box -->
+          <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 18px; margin-bottom: 28px; display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+            <span style="color: #ff5a36; font-size: 16px; flex-shrink: 0; margin-top: 1px;">✦</span>
+            <div style="flex: 1;">
+              <p id="osc-prompt-text" style="font-size: 12.5px; color: #4b5563; margin: 0 0 10px; line-height: 1.55; font-family: inherit;">
+                Create a payment onboarding workflow that performs memo NLP checks, device behavior checks, and mule graph checks.
+              </p>
+              <button style="background: #0b0f2e; color: #ff5a36; border: none; padding: 7px 18px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;">
+                Submit
+              </button>
+            </div>
+          </div>
+
+          <!-- Workflow node tree -->
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;">
+
+            <!-- Top node -->
+            <div style="width: 260px; background: #ffffff; border: 1.5px solid #ff5a36; border-radius: 10px; padding: 12px 18px; text-align: center; box-shadow: 0 2px 14px rgba(255,90,54,0.12);">
+              <div style="font-size: 9px; color: #ff5a36; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;">Workflow</div>
+              <div id="osc-node-top" style="font-size: 13.5px; font-weight: 700; color: #0b0f2e; font-family: inherit;">Call Ingestion Workflow</div>
+            </div>
+
+            <!-- Connector -->
+            <div style="width: 1.5px; height: 24px; background: #d1d5db;"></div>
+
+            <!-- Middle node -->
+            <div style="width: 290px; background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 12px 18px; text-align: center; box-shadow: 0 1px 8px rgba(0,0,0,0.04);">
+              <div style="font-size: 9px; color: #ef4444; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;">Ruleset</div>
+              <div id="osc-node-mid" style="font-size: 13.5px; font-weight: 700; color: #0b0f2e; font-family: inherit;">Device &amp; Memo NLP Check</div>
+            </div>
+
+            <!-- Connector split -->
+            <div style="width: 1.5px; height: 24px; background: #d1d5db;"></div>
+
+            <!-- Bottom decision split -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%;">
+              <div style="background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; text-align: center; box-shadow: 0 1px 8px rgba(0,0,0,0.04);">
+                <div style="font-size: 9px; color: #3b82f6; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;">Decision</div>
+                <div id="osc-node-left" style="font-size: 13px; font-weight: 800; color: #1e3a8a; font-family: inherit;">Deny / Pause</div>
+              </div>
+              <div style="background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; text-align: center; box-shadow: 0 1px 8px rgba(0,0,0,0.04);">
+                <div style="font-size: 9px; color: #ef4444; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace;">Ruleset</div>
+                <div id="osc-node-right" style="font-size: 13px; font-weight: 700; color: #0b0f2e; font-family: inherit;">Mule Graph Check</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Step number tabs -->
+        <div style="display: flex; flex-direction: column; background: #f5f4f0;">
+          <button onclick="setOscilarTab(1)" id="osc-edge-1"
+            style="flex: 1; border: none; border-bottom: 1px solid #e5e7eb; background: transparent; color: #9ca3af; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; letter-spacing: 0.04em;">
+            02
+          </button>
+          <button onclick="setOscilarTab(2)" id="osc-edge-2"
+            style="flex: 1; border: none; border-bottom: 1px solid #e5e7eb; background: transparent; color: #9ca3af; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; letter-spacing: 0.04em;">
+            03
+          </button>
+          <button onclick="setOscilarTab(3)" id="osc-edge-3"
+            style="flex: 1; border: none; background: transparent; color: #9ca3af; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; letter-spacing: 0.04em;">
+            04
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- Methodology Tab Interactivity -->
+<script>
+const OSCILAR_DATA = [
+  {
+    num: '01',
+    headline: 'Make faster, smarter and safer payment onboarding decisions.',
+    desc: 'Intercept high-risk payment payloads with confidence. Increase your detection rates while simultaneously reducing false positives, user experience friction, and APP scam fraud.',
+    cta: 'Try Simulator',
+    ctaUrl: '/main/',
+    subTitle: 'Explore ingestion methodology for:',
+    subLinks: [
+      { text: 'Real-Time UPI Rails', url: '/main/' },
+      { text: 'FedNow & Core Banking APIs', url: '/main/' },
+      { text: 'High-Velocity Mule Interception', url: '/main/' }
+    ],
+    prompt: 'Create a payment onboarding workflow that performs memo NLP checks, device behavior checks, and mule graph checks.',
+    topNode: 'Call Ingestion Workflow',
+    midNode: 'Device & Memo NLP Check',
+    leftNode: 'Deny / Pause',
+    rightNode: 'Mule Graph Check'
+  },
+  {
+    num: '02',
+    headline: 'Sub-15ms LightGBM risk scoring across 114 vectorized features.',
+    desc: 'Evaluate behavioral baseline deviations, payee account age, and velocity spikes on hot-path payment flows with zero latency impact on legitimate customers.',
+    cta: 'View ML Benchmarks',
+    ctaUrl: '/main/',
+    subTitle: 'Explore ML engine methodology for:',
+    subLinks: [
+      { text: '114-Feature Vector Pipeline', url: '/main/' },
+      { text: 'Payee Velocity Spike Detection', url: '/main/' },
+      { text: 'Hard Rule Score Overrides', url: '/main/' }
+    ],
+    prompt: 'Create an ultra-low latency risk scoring workflow using LightGBM GBDT models and payee velocity features.',
+    topNode: 'Call LightGBM Engine',
+    midNode: 'Vector Feature Extraction',
+    leftNode: 'Pass (<15ms)',
+    rightNode: 'Escalate to Agents'
+  },
+  {
+    num: '03',
+    headline: 'Parallel multi-agent consensus evaluating intent, risk & mule graphs.',
+    desc: 'Intent Agent, Transaction Agent, and Recipient Mule Graph Agent reason concurrently via LangGraph. Policy Gatekeeper enforces ALLOW / PAUSE / BLOCK directives.',
+    cta: 'Launch SOC Console',
+    ctaUrl: '/main/',
+    subTitle: 'Explore multi-agent methodology for:',
+    subLinks: [
+      { text: 'Intent NLP Memo Parsing', url: '/main/' },
+      { text: 'Cross-Bank Mule Graph Profiling', url: '/main/' },
+      { text: 'Deterministic Policy Gatekeeper', url: '/main/' }
+    ],
+    prompt: 'Run Intent Agent, Transaction Agent, and Recipient Agent in parallel and reach a consensus decision.',
+    topNode: 'Call LangGraph Cluster',
+    midNode: 'Parallel LLM Reasoning',
+    leftNode: 'Policy Directives',
+    rightNode: 'Consensus Decision'
+  },
+  {
+    num: '04',
+    headline: 'Calibrated psychological friction & automated SAR compliance.',
+    desc: 'Deploy Dwell Gates, TruGen avatar video calls, and Vapi AI voice intervention to break scammer coercion, while SHA-256 cryptographic dossiers are logged in real time.',
+    cta: 'Test Dwell Gate',
+    ctaUrl: '/main/',
+    subTitle: 'Explore compliance methodology for:',
+    subLinks: [
+      { text: 'Cognitive Dwell Gate Friction', url: '/main/' },
+      { text: 'Voice Guardian Emergency AI', url: '/main/' },
+      { text: 'SHA-256 SAR Audit Ledger', url: '/main/' }
+    ],
+    prompt: 'Trigger Dwell Gate friction, initiate Voice Guardian call, and generate cryptographic SAR dossier.',
+    topNode: 'Call Intervention Engine',
+    midNode: 'Voice & Dwell Gate Check',
+    leftNode: 'User Intercepted',
+    rightNode: 'SAR Logged'
+  }
+];
+
+function setOscilarTab(idx) {
+  const d = OSCILAR_DATA[idx];
+
+  // Update top tab buttons
+  for (let i = 0; i < 4; i++) {
+    const t = document.getElementById('osc-tab-' + i);
+    if (!t) continue;
+    if (i === idx) {
+      t.style.background = '#0b0f2e';
+      t.style.color = '#ff5a36';
+      t.style.fontWeight = '700';
+    } else {
+      t.style.background = 'transparent';
+      t.style.color = '#6b7280';
+      t.style.fontWeight = '600';
+    }
+  }
+
+  // Update right edge step numbers
+  for (let i = 1; i <= 3; i++) {
+    const e = document.getElementById('osc-edge-' + i);
+    if (!e) continue;
+    if (i === idx) {
+      e.style.color = '#ff5a36';
+      e.style.background = '#fff8e8';
+    } else {
+      e.style.color = '#9ca3af';
+      e.style.background = 'transparent';
+    }
+  }
+
+  // Left panel
+  document.getElementById('osc-step-num').innerText = d.num;
+  document.getElementById('osc-headline').innerText = d.headline;
+  document.getElementById('osc-desc').innerText = d.desc;
+  document.getElementById('osc-cta-text').innerText = d.cta;
+  document.getElementById('osc-cta-btn').href = d.ctaUrl;
+  document.getElementById('osc-sub-title').innerText = d.subTitle;
+
+  const sub = document.getElementById('osc-sub-links');
+  sub.innerHTML = '';
+  d.subLinks.forEach(function(l) {
+    const a = document.createElement('a');
+    a.href = l.url;
+    a.style.cssText = 'color:#0b0f2e;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;';
+    a.innerHTML = '<span style="color:#ff5a36;font-size:10px;">&#9658;</span>' + l.text;
+    sub.appendChild(a);
+  });
+
+  // Workflow
+  document.getElementById('osc-prompt-text').innerText = d.prompt;
+  document.getElementById('osc-node-top').innerText = d.topNode;
+  document.getElementById('osc-node-mid').innerText = d.midNode;
+  document.getElementById('osc-node-left').innerText = d.leftNode;
+  document.getElementById('osc-node-right').innerText = d.rightNode;
+}
+</script>
+
+<div class="astro-static-island" style="display:contents"><!--astro:end--></div></main><script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><div class="astro-static-island" style="display:contents"><!-- ===================== PayKavach premium sections ===================== -->
+<section class="pk-stats" aria-label="Key numbers">
+  <div class="pk-stats-grid">
+    <div class="pk-stat"><b>&lt;<em>50</em>ms</b><span>Decision before the PIN screen</span></div>
+    <div class="pk-stat"><b><em>0</em> ₹</b><span>Moved on a FREEZE decision</span></div>
+    <div class="pk-stat"><b><em>3</em> agents</b><span>Intent · transaction · mule graph</span></div>
+    <div class="pk-stat"><b><em>SHA-256</em></b><span>Hash-chained audit on every call</span></div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-platform">
+  <div class="pk-wrap">
+    <span class="pk-eyebrow">The platform</span>
+    <h2 class="pk-h2">One decision layer for every <span class="pk-grad-text">real-time payment</span></h2>
+    <p class="pk-lead">PayKavach sits between the payment app and the switch. It checks the recipient, the payer's history and the intent behind the payment, then decides in one deterministic step.</p>
+
+    <div class="pk-bento">
+      <article class="pk-card wide" style="--glow: rgba(255,90,54,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M8 2 3 4v4c0 3 2.2 5 5 6 2.8-1 5-3 5-6V4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <h3>Interception before money moves</h3>
+        <p>Decisions run at recipient lookup and at payment confirmation, before the PIN screen. A FREEZE means the ledger is never touched.</p>
+        <span class="pk-chip hot">FREEZE</span><span class="pk-chip">COACH</span><span class="pk-chip">STEP-UP</span><span class="pk-chip ok">ALLOW</span>
+      </article>
+      <article class="pk-card wide" style="--glow: rgba(154,123,255,.5)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 5.5 7 10.5M10.5 5.5 9 10.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <h3>Mule network forensics</h3>
+        <p>Core-banking signals catch rapid pass-through drains, one-way sink accounts and registry-flagged recipients that rules alone miss.</p>
+        <span class="pk-chip">median residence &lt; 300s</span><span class="pk-chip">sink ratio</span><span class="pk-chip">I4C registry</span>
+      </article>
+      <article class="pk-card" style="--glow: rgba(255,138,61,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Intent &amp; coercion NLP</h3>
+        <p>Payment notes are scanned for urgency and authority pressure: "police", "KYC", "fine", "within 10 mins".</p>
+      </article>
+      <article class="pk-card" style="--glow: rgba(18,184,134,.4)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Cognitive dwell gate</h3>
+        <p>A forced, explained pause breaks the scammer's urgency script before the victim confirms.</p>
+      </article>
+      <article class="pk-card" style="--glow: rgba(109,76,255,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 6h4M6 9h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Explainable audit</h3>
+        <p>Every decision is written to a tamper-evident chain with the exact checks that fired.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-voice" style="padding-top:24px">
+  <div class="pk-voice">
+    <div class="pk-voice-grid">
+      <div>
+        <span class="pk-eyebrow">Voice Guardian · powered by Deepgram</span>
+        <h2 class="pk-h2">Tell it what the caller said. It tells you if it's a scam.</h2>
+        <p class="pk-lead">Speak in English, Hindi or both. Deepgram Nova-3 transcribes live, and PayKavach's incident analyzer classifies the scam and tells you what to do next.</p>
+        <ul>
+          <li>Live speech-to-text with Nova-3 multilingual</li>
+          <li>Your Deepgram key never reaches the browser — a 30-second token does</li>
+          <li>Recognises digital arrest, KYC, task and CEO-fraud scripts</li>
+        </ul>
+      </div>
+
+      <div class="pk-console" id="pk-voice-console">
+        <div class="pk-console-top">
+          <span class="pk-live"><i></i><em id="pk-voice-status" style="font-style:normal">Checking voice service…</em></span>
+          <span>nova-3 · multi</span>
+        </div>
+        <div class="pk-mic-row">
+          <button class="pk-mic" id="pk-mic" type="button" aria-label="Start listening">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <p id="pk-mic-hint">Press the mic and describe the call or message — e.g. "someone from CBI says I must pay a fine".</p>
+        </div>
+        <div class="pk-transcript" id="pk-transcript" aria-live="polite"></div>
+        <div class="pk-samples" aria-label="Try a sample">
+          <button type="button" data-sample="Caller says he is from CBI, there is a parcel with drugs in my name and I must pay a fine of Rs 50,000 now or face arrest">Digital arrest</button>
+          <button type="button" data-sample="SMS says my KYC has expired and account suspended, update immediately by downloading this APK">KYC block</button>
+          <button type="button" data-sample="Telegram job pays daily profit for rating tasks but I need to deposit to unlock my withdrawal">Task scam</button>
+        </div>
+        <div class="pk-verdict" id="pk-verdict" aria-live="polite">
+          <div class="pk-verdict-head"><strong id="pk-verdict-title"></strong><span class="pk-score" id="pk-verdict-score"></span></div>
+          <p id="pk-verdict-text"></p>
+        </div>
+        <p class="pk-voice-note" id="pk-voice-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-how">
+  <div class="pk-wrap">
+    <span class="pk-eyebrow">How it works</span>
+    <h2 class="pk-h2">From tap to verdict in three steps</h2>
+    <div class="pk-steps">
+      <div class="pk-step"><h3>Recipient lookup</h3><p>The switch asks PayKavach about the payee: registry flags, account age, mule drainage and impersonation mismatch.</p></div>
+      <div class="pk-step"><h3>Payment confirmation</h3><p>Amount, history and note go to three agents in parallel. A deterministic gate turns their votes into one action.</p></div>
+      <div class="pk-step"><h3>Intervention</h3><p>Allowed payments go straight through. Risky ones get a dwell gate, Aria on video, or an emergency call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" style="padding-top:24px">
+  <div class="pk-cta">
+    <div>
+      <span class="pk-eyebrow">Try it live</span>
+      <h2 class="pk-h2">Send a payment to a mule account and watch it get stopped.</h2>
+      <p class="pk-lead">Five pre-loaded scenarios — from an everyday grocer to a digital-arrest extortion — on a simulated UPI network.</p>
+    </div>
+    <div class="pk-cta-actions">
+      <a class="pk-btn pk-btn-primary" href="/main/">Launch the app</a>
+      <a class="pk-btn pk-btn-ghost" href="/universe/">Explore the graph</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pk-footer">
+  <div class="pk-footer-grid">
+    <div class="pk-footer-brand">
+      <a class="pk-logo" href="/"><img src="/images/paykavach-logo.png" alt="" width="34" height="34" /><b>Pay<i>Kavach</i></b></a>
+      <p>The anti-scam intelligence layer for India's real-time payment rails.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/main/">Payment interception</a></li><li><a href="/main/">Risk engine</a></li><li><a href="#pk-voice">Voice Guardian</a></li><li><a href="/universe/">3D Universe</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="/main/">Digital arrest</a></li><li><a href="/main/">Mule syndicates</a></li><li><a href="/main/">KYC &amp; refund traps</a></li><li><a href="/main/">Task scams</a></li></ul></div>
+    <div><h4>Developers</h4><ul><li><a href="/docs">Engine API</a></li><li><a href="/guardian/docs">Guardian API</a></li><li><a href="/about/">Engine overview</a></li><li><a href="https://github.com/Laukikrathod2007/build2026">GitHub</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="https://github.com/Laukikrathod2007">About the author</a></li><li><a href="mailto:contact@paykavach.io">Contact</a></li></ul></div>
+  </div>
+  <div class="pk-footer-bottom">
+    <span>© 2026 PayKavach · Built by Laukik Rathod</span>
+    <span class="pk-status"><i></i><span id="pk-status-text">All systems operational</span></span>
+  </div>
+  <!-- Dotted landscape texture -->
+  <svg class="pk-landscape" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="pk-fdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="#ff8a3d"/></pattern>
+      <pattern id="pk-fdots2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="#9a7bff"/></pattern>
+      <linearGradient id="pk-ffade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="pk-fmask"><rect width="1200" height="220" fill="url(#pk-ffade)"/></mask>
+    </defs>
+    <g mask="url(#pk-fmask)">
+      <path d="M0 150 C 160 90 300 120 440 100 S 760 60 900 96 S 1100 130 1200 110 V220 H0Z" fill="url(#pk-fdots2)" opacity=".55"/>
+      <path d="M0 175 C 200 130 360 160 560 140 S 880 110 1040 150 S 1160 170 1200 160 V220 H0Z" fill="url(#pk-fdots)" opacity=".75"/>
+    </g>
+  </svg>
+</footer><!--astro:end--></div><!-- Claydar --><script>
+      function loadClaydar() {
+        if (document.querySelector("script[data-tempo-claydar]")) return;
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://static.claydar.com/init.v1.js?id=cO4qdqVTog";
+        script.dataset.tempoClaydar = "true";
+        document.body.appendChild(script);
+      }
+
+      function scheduleClaydar() {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(loadClaydar, { timeout: 6000 });
+        } else {
+          window.setTimeout(loadClaydar, 0);
+        }
+      }
+
+      if (document.readyState === "complete") {
+        scheduleClaydar();
+      } else {
+        window.addEventListener("load", scheduleClaydar, { once: true });
+      }
+    </script><script src="/pk/premium.js" defer></script>
+</body></html><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.5Yvueq_s.js?dpl=dpl_Ayfj3ws9uKabZjsikBKM3vVbccQC"></script>

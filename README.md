@@ -12,21 +12,21 @@ A policy-gated, multi-agent fraud interception system that sits between a UPI pa
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
-│  KURUKSHETRA 2.0 HACKFEST  •  Team ID: KH051  •  PS09 — Agentic Guardian                        │
-│  Team: Midnight Ciphers  •  Branch: laukik                                                       │
+│  PayKavach  •  Real-Time UPI Scam Interception  •  Personal Project                              │
+│  Author: Laukik Rathod  •  github.com/Laukikrathod2007/PayKavach                                 │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 <br/>
 
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-000000?style=for-the-badge&logo=react&logoColor=61DAFB)](Frontend/)
-[![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python-111111?style=for-the-badge&logo=fastapi&logoColor=white)](USPs/guardian/)
-[![ML Engine](https://img.shields.io/badge/ML%20Engine-LightGBM%20%3C15ms-7D00FF?style=for-the-badge&logo=python&logoColor=white)](USPs/guardian/agents/)
-[![Agents](https://img.shields.io/badge/Agents-LangGraph%20Orchestration-000000?style=for-the-badge&logo=openai&logoColor=white)](USPs/guardian/agents/orchestrator.py)
-[![Voice](https://img.shields.io/badge/Voice%20Guardian-Vapi%20AI-222222?style=for-the-badge)](USPs/guardian/services/vapi.py)
-[![Video](https://img.shields.io/badge/Video%20Avatar-TruGen%20AI-111111?style=for-the-badge)](USPs/guardian/services/trugen.py)
-[![Audit](https://img.shields.io/badge/Audit%20Trail-SHA--256%20Hash%20Chained-1e293b?style=for-the-badge)](USPs/guardian/services/redis_client.py)
-[![GitHub](https://img.shields.io/badge/GitHub-KURUKSHETRA__2.0-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Laukikrathod2007/KURUKSHETRA_2.0_HACKFEST)
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-000000?style=for-the-badge&logo=react&logoColor=61DAFB)](apps/dashboard/)
+[![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python-111111?style=for-the-badge&logo=fastapi&logoColor=white)](services/guardian/)
+[![ML Engine](https://img.shields.io/badge/ML%20Engine-LightGBM%20%3C15ms-7D00FF?style=for-the-badge&logo=python&logoColor=white)](services/guardian/agents/)
+[![Agents](https://img.shields.io/badge/Agents-LangGraph%20Orchestration-000000?style=for-the-badge&logo=openai&logoColor=white)](services/guardian/agents/orchestrator.py)
+[![Voice](https://img.shields.io/badge/Voice%20Guardian-Vapi%20AI-222222?style=for-the-badge)](services/guardian/services/vapi.py)
+[![Video](https://img.shields.io/badge/Video%20Avatar-TruGen%20AI-111111?style=for-the-badge)](services/guardian/services/trugen.py)
+[![Audit](https://img.shields.io/badge/Audit%20Trail-SHA--256%20Hash%20Chained-1e293b?style=for-the-badge)](services/guardian/services/redis_client.py)
+[![GitHub](https://img.shields.io/badge/GitHub-PayKavach-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Laukikrathod2007/PayKavach)
 
 <br/>
 
@@ -42,7 +42,8 @@ A policy-gated, multi-agent fraud interception system that sits between a UPI pa
 <a href="#tech-stack"><strong>Tech Stack</strong></a> ·
 <a href="#quick-start"><strong>Quick Start</strong></a> ·
 <a href="#status-matrix"><strong>Status Matrix</strong></a> ·
-<a href="#team"><strong>Team</strong></a>
+<a href="#deployment"><strong>Deployment</strong></a> ·
+<a href="#author"><strong>Author</strong></a>
 </p>
 
 </div>
@@ -69,7 +70,8 @@ A policy-gated, multi-agent fraud interception system that sits between a UPI pa
 15. [Quick Start (Local Development)](#quick-start)
 16. [Status Matrix](#status-matrix)
 17. [Documentation Suite](#documentation-suite)
-18. [Team](#team)
+18. [Deployment](#deployment)
+19. [Author](#author)
 
 </details>
 
@@ -581,20 +583,19 @@ Context includes: scam category, impersonated entity, demanded amount, coercion 
 ### 1. Clone & Checkout
 
 ```bash
-git clone https://github.com/Laukikrathod2007/KURUKSHETRA_2.0_HACKFEST.git
-cd KURUKSHETRA_2.0_HACKFEST
-git checkout laukik
+git clone https://github.com/Laukikrathod2007/PayKavach.git
+cd PayKavach
 ```
 
 ### 2. Run the Frontend
 
 ```bash
-cd Frontend
+cd apps/dashboard
 npm install
 npm run dev
 ```
 
-Opens at **http://localhost:3000**
+Opens at **http://localhost:3000** · the 3D universe runs the same way from `apps/landing-3d` (port 5173).
 
 | Route | Description |
 |:---|:---|
@@ -608,18 +609,23 @@ Opens at **http://localhost:3000**
 ### 3. Run the Backend
 
 ```bash
-cd USPs
-pip install fastapi uvicorn pydantic pydantic-settings httpx python-dotenv
-python -m uvicorn guardian.main:app --reload --port 8000
+pip install -e services/engine/backend -r services/guardian/requirements.txt
+
+# Risk engine (registry, mule forensics, NPCI/bank simulation, GPay demo at /main/)
+python -m uvicorn main:app --app-dir services/engine/backend/src --port 8000
+
+# Guardian API (multi-agent scoring, TruGen, Vapi) — second terminal
+python -m uvicorn guardian.main:app --app-dir services --port 8001
 ```
 
-API docs at **http://localhost:8000/docs**
+API docs at **http://localhost:8000/docs** (engine) and **http://localhost:8001/docs** (guardian). The dashboard proxies `/guardian` → 8001 and `/api/ecosystem` → 8000.
 
 ### 4. Configure API Keys (optional — demo mode works without them)
 
 ```bash
 # Copy the example file
-cp USPs/guardian/.env.example USPs/guardian/.env
+cp services/guardian/.env.example services/guardian/.env
+cp services/engine/.env.example services/engine/.env      # optional Gemini key
 # Then fill in your Vapi and TruGen keys
 ```
 
@@ -636,20 +642,24 @@ cp USPs/guardian/.env.example USPs/guardian/.env
 
 ```bash
 # Scenario 1: Safe routine payment → ALLOW
-curl -X POST http://localhost:8000/analyze \
+curl -X POST http://localhost:8001/analyze \
   -H "Content-Type: application/json" \
   -d '{"transaction_id":"txn_001","amount":2500,"recipient_id":"merchant@paytm","recipient_name":"Trusted Merchant","payment_note":"Monthly subscription"}'
 
 # Scenario 2: High-risk scam → PAUSE + Dwell Gate
-curl -X POST http://localhost:8000/analyze \
+curl -X POST http://localhost:8001/analyze -H "Content-Type: application/json" \
   -d '{"transaction_id":"txn_002","amount":50000,"recipient_id":"unknown@apl","recipient_name":"Unknown","payment_note":"urgent customs verification fee immediately"}'
 
-# Scenario 3: Launch Aria video session
-curl -X POST http://localhost:8000/aria/video \
+# Scenario 3: Registry-flagged mule account → BLOCK (engine forensics)
+curl -X POST http://localhost:8001/analyze -H "Content-Type: application/json" \
+  -d '{"transaction_id":"txn_003","amount":50000,"recipient_id":"mule.syndicate@axis","recipient_name":"Unknown","payment_note":"refund"}'
+
+# Scenario 4: Launch Aria video session
+curl -X POST http://localhost:8001/aria/video -H "Content-Type: application/json" \
   -d '{"transaction_id":"txn_002"}'
 
-# Scenario 4: Trigger emergency voice call
-curl -X POST http://localhost:8000/aria/call \
+# Scenario 5: Trigger emergency voice call
+curl -X POST http://localhost:8001/aria/call -H "Content-Type: application/json" \
   -d '{"transaction_id":"txn_002","phone_number":"+91XXXXXXXXXX"}'
 ```
 
@@ -689,27 +699,68 @@ curl -X POST http://localhost:8000/aria/call \
 
 | Document | Purpose |
 |:---|:---|
-| [`docs/PS09_Agentic_Guardian_Documentation.md`](docs/PS09_Agentic_Guardian_Documentation.md) | Full technical research document — architecture, literature review, gap analysis |
-| [`docs/KURUKSHETRA_2.0_Submission_PS09.md`](docs/KURUKSHETRA_2.0_Submission_PS09.md) | 10-act storytelling submission with Mermaid diagrams and formulas |
-| [`docs/PS09_Official_Submission.md`](docs/PS09_Official_Submission.md) | Official 6-section template-compliant submission |
-| [`docs/DOC.md`](docs/DOC.md) | High-Level Design (HLD) — complete system specification |
-| [`Frontend/README.md`](Frontend/README.md) | Frontend setup, components, test scenarios |
-| [`Frontend/DEMO_SCENARIOS.md`](Frontend/DEMO_SCENARIOS.md) | Step-by-step demo guide for 7 scenarios |
-| [`USPs/guardian/.env.example`](USPs/guardian/.env.example) | API key configuration template |
+| [`docs/features_explained.md`](docs/features_explained.md) | Feature-by-feature technical explanation |
+| [`services/engine/README.md`](services/engine/README.md) | Risk engine — setup, 5 demo scenarios, tests |
+| [`services/engine/docs/01-system-model.md`](services/engine/docs/01-system-model.md) | System model — how a UPI payment flows and where PayKavach intercepts |
+| [`services/guardian/README.md`](services/guardian/README.md) | Guardian module — Python API, MCP server, TruGen & Vapi |
+| [`apps/dashboard/README.md`](apps/dashboard/README.md) | Frontend setup, components, test scenarios |
+| [`apps/dashboard/DEMO_SCENARIOS.md`](apps/dashboard/DEMO_SCENARIOS.md) | Step-by-step demo guide for 7 scenarios |
+| [`services/guardian/.env.example`](services/guardian/.env.example) | API key configuration template |
 
 ---
 
-## Team
+## Deployment
 
-**KURUKSHETRA 2.0 HACKFEST — PS09**
-**Team ID: KH051 · Team Name: Midnight Ciphers**
+The whole stack ships as **one Docker container on one URL** — the engine process also mounts the Guardian API and serves all four React apps:
 
-| Name | Role |
+| Path | What |
 |:---|:---|
-| **Laukik Rathod** | Team Lead · System Architecture · Frontend |
-| **Harshal Yadav** | Backend · Agent Development |
-| **Aayush Deshpande** | ML Pipeline · Risk Scoring |
-| **Prasad Bhalerao** | Backend · API · Integration |
+| `/` | Product landing page |
+| `/main/` | GPay-style citizen app + SOC observer |
+| `/dashboard/` | Guardian dashboard — simulator, SOC console, audit, Aria, emergency call |
+| `/universe/` | 3D transaction-intelligence universe |
+| `/guardian/*` | Guardian API (`/guardian/docs`) |
+| `/api/ecosystem/*` | Engine API (`/docs`) |
+| `/healthz` | Health check |
+
+### Railway
+
+Railway detects the root [`Dockerfile`](Dockerfile) and builds it — no config file needed.
+
+1. Push this repo to GitHub.
+2. [railway.com](https://railway.com) → **New Project → Deploy from GitHub repo** → select `PayKavach`.
+3. Service → **Settings → Networking → Generate Domain** (target port is detected from `PORT`).
+4. Service → **Settings → Deploy → Healthcheck Path** → `/healthz`.
+5. Optional, service → **Variables**: `GEMINI_API_KEY`, `VAPI_API_KEY`, `VAPI_PHONE_NUMBER_ID`, `TRUGEN_API_KEY`. Leave unset for demo mode.
+
+Or from the terminal with the [Railway CLI](https://docs.railway.com/cli):
+
+```bash
+npm i -g @railway/cli
+railway login
+railway init          # create the project
+railway up            # build the Dockerfile and deploy
+railway domain        # generate the public URL
+```
+
+> **Plans:** the Free plan ($1 usage/month, no card) sleeps the service when idle, so the first request after a quiet period is slow. Hobby ($5/month, includes $5 usage) keeps it always on. The SQLite demo state is re-seeded on every start, by design.
+
+### Any other Docker host
+
+```bash
+docker build -t paykavach .
+docker run -p 8000:8000 paykavach          # → http://localhost:8000
+```
+
+The container reads `PORT`, so platforms that inject it (Fly.io, Cloud Run, a VPS behind a proxy) work unchanged.
+
+---
+
+## Author
+
+**Laukik Rathod** — design, architecture and implementation
+
+[GitHub](https://github.com/Laukikrathod2007) · [PayKavach repository](https://github.com/Laukikrathod2007/PayKavach)
 
 ---
 
@@ -723,11 +774,11 @@ curl -X POST http://localhost:8000/aria/call \
 
 <br/>
 
-<a href="https://github.com/Laukikrathod2007/KURUKSHETRA_2.0_HACKFEST">GitHub</a> ·
-<a href="docs/PS09_Agentic_Guardian_Documentation.md">Technical Docs</a> ·
-<a href="Frontend/DEMO_SCENARIOS.md">Demo Guide</a> ·
-<a href="docs/KURUKSHETRA_2.0_Submission_PS09.md">Submission</a>
+<a href="https://github.com/Laukikrathod2007/PayKavach">GitHub</a> ·
+<a href="docs/features_explained.md">Technical Docs</a> ·
+<a href="apps/dashboard/DEMO_SCENARIOS.md">Demo Guide</a> ·
+<a href="#deployment">Deploy</a>
 
-*KURUKSHETRA 2.0 · Team Midnight Ciphers · KH051 · PS09*
+*PayKavach · Built by Laukik Rathod*
 
 </div>

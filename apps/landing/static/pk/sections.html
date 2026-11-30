@@ -1,0 +1,144 @@
+<!-- ===================== PayKavach premium sections ===================== -->
+<section class="pk-stats" aria-label="Key numbers">
+  <div class="pk-stats-grid">
+    <div class="pk-stat"><b>&lt;<em>50</em>ms</b><span>Decision before the PIN screen</span></div>
+    <div class="pk-stat"><b><em>0</em> ₹</b><span>Moved on a FREEZE decision</span></div>
+    <div class="pk-stat"><b><em>3</em> agents</b><span>Intent · transaction · mule graph</span></div>
+    <div class="pk-stat"><b><em>SHA-256</em></b><span>Hash-chained audit on every call</span></div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-platform">
+  <div class="pk-wrap">
+    <span class="pk-eyebrow">The platform</span>
+    <h2 class="pk-h2">One decision layer for every <span class="pk-grad-text">real-time payment</span></h2>
+    <p class="pk-lead">PayKavach sits between the payment app and the switch. It checks the recipient, the payer's history and the intent behind the payment, then decides in one deterministic step.</p>
+
+    <div class="pk-bento">
+      <article class="pk-card wide" style="--glow: rgba(255,90,54,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M8 2 3 4v4c0 3 2.2 5 5 6 2.8-1 5-3 5-6V4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <h3>Interception before money moves</h3>
+        <p>Decisions run at recipient lookup and at payment confirmation, before the PIN screen. A FREEZE means the ledger is never touched.</p>
+        <span class="pk-chip hot">FREEZE</span><span class="pk-chip">COACH</span><span class="pk-chip">STEP-UP</span><span class="pk-chip ok">ALLOW</span>
+      </article>
+      <article class="pk-card wide" style="--glow: rgba(154,123,255,.5)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 5.5 7 10.5M10.5 5.5 9 10.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
+        <h3>Mule network forensics</h3>
+        <p>Core-banking signals catch rapid pass-through drains, one-way sink accounts and registry-flagged recipients that rules alone miss.</p>
+        <span class="pk-chip">median residence &lt; 300s</span><span class="pk-chip">sink ratio</span><span class="pk-chip">I4C registry</span>
+      </article>
+      <article class="pk-card" style="--glow: rgba(255,138,61,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 4h10M3 8h7M3 12h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Intent &amp; coercion NLP</h3>
+        <p>Payment notes are scanned for urgency and authority pressure: "police", "KYC", "fine", "within 10 mins".</p>
+      </article>
+      <article class="pk-card" style="--glow: rgba(18,184,134,.4)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Cognitive dwell gate</h3>
+        <p>A forced, explained pause breaks the scammer's urgency script before the victim confirms.</p>
+      </article>
+      <article class="pk-card" style="--glow: rgba(109,76,255,.45)">
+        <span class="pk-ico"><svg width="18" height="18" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 6h4M6 9h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <h3>Explainable audit</h3>
+        <p>Every decision is written to a tamper-evident chain with the exact checks that fired.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-voice" style="padding-top:24px">
+  <div class="pk-voice">
+    <div class="pk-voice-grid">
+      <div>
+        <span class="pk-eyebrow">Voice Guardian · powered by Deepgram</span>
+        <h2 class="pk-h2">Tell it what the caller said. It tells you if it's a scam.</h2>
+        <p class="pk-lead">Speak in English, Hindi or both. Deepgram Nova-3 transcribes live, and PayKavach's incident analyzer classifies the scam and tells you what to do next.</p>
+        <ul>
+          <li>Live speech-to-text with Nova-3 multilingual</li>
+          <li>Your Deepgram key never reaches the browser — a 30-second token does</li>
+          <li>Recognises digital arrest, KYC, task and CEO-fraud scripts</li>
+        </ul>
+      </div>
+
+      <div class="pk-console" id="pk-voice-console">
+        <div class="pk-console-top">
+          <span class="pk-live"><i></i><em id="pk-voice-status" style="font-style:normal">Checking voice service…</em></span>
+          <span>nova-3 · multi</span>
+        </div>
+        <div class="pk-mic-row">
+          <button class="pk-mic" id="pk-mic" type="button" aria-label="Start listening">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <p id="pk-mic-hint">Press the mic and describe the call or message — e.g. "someone from CBI says I must pay a fine".</p>
+        </div>
+        <div class="pk-transcript" id="pk-transcript" aria-live="polite"></div>
+        <div class="pk-samples" aria-label="Try a sample">
+          <button type="button" data-sample="Caller says he is from CBI, there is a parcel with drugs in my name and I must pay a fine of Rs 50,000 now or face arrest">Digital arrest</button>
+          <button type="button" data-sample="SMS says my KYC has expired and account suspended, update immediately by downloading this APK">KYC block</button>
+          <button type="button" data-sample="Telegram job pays daily profit for rating tasks but I need to deposit to unlock my withdrawal">Task scam</button>
+        </div>
+        <div class="pk-verdict" id="pk-verdict" aria-live="polite">
+          <div class="pk-verdict-head"><strong id="pk-verdict-title"></strong><span class="pk-score" id="pk-verdict-score"></span></div>
+          <p id="pk-verdict-text"></p>
+        </div>
+        <p class="pk-voice-note" id="pk-voice-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" id="pk-how">
+  <div class="pk-wrap">
+    <span class="pk-eyebrow">How it works</span>
+    <h2 class="pk-h2">From tap to verdict in three steps</h2>
+    <div class="pk-steps">
+      <div class="pk-step"><h3>Recipient lookup</h3><p>The switch asks PayKavach about the payee: registry flags, account age, mule drainage and impersonation mismatch.</p></div>
+      <div class="pk-step"><h3>Payment confirmation</h3><p>Amount, history and note go to three agents in parallel. A deterministic gate turns their votes into one action.</p></div>
+      <div class="pk-step"><h3>Intervention</h3><p>Allowed payments go straight through. Risky ones get a dwell gate, Aria on video, or an emergency call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section" style="padding-top:24px">
+  <div class="pk-cta">
+    <div>
+      <span class="pk-eyebrow">Try it live</span>
+      <h2 class="pk-h2">Send a payment to a mule account and watch it get stopped.</h2>
+      <p class="pk-lead">Five pre-loaded scenarios — from an everyday grocer to a digital-arrest extortion — on a simulated UPI network.</p>
+    </div>
+    <div class="pk-cta-actions">
+      <a class="pk-btn pk-btn-primary" href="/main/">Launch the app</a>
+      <a class="pk-btn pk-btn-ghost" href="/universe/">Explore the graph</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pk-footer">
+  <div class="pk-footer-grid">
+    <div class="pk-footer-brand">
+      <a class="pk-logo" href="/"><img src="/images/paykavach-logo.png" alt="" width="34" height="34" /><b>Pay<i>Kavach</i></b></a>
+      <p>The anti-scam intelligence layer for India's real-time payment rails.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="/main/">Payment interception</a></li><li><a href="/main/">Risk engine</a></li><li><a href="#pk-voice">Voice Guardian</a></li><li><a href="/universe/">3D Universe</a></li></ul></div>
+    <div><h4>Solutions</h4><ul><li><a href="/main/">Digital arrest</a></li><li><a href="/main/">Mule syndicates</a></li><li><a href="/main/">KYC &amp; refund traps</a></li><li><a href="/main/">Task scams</a></li></ul></div>
+    <div><h4>Developers</h4><ul><li><a href="/docs">Engine API</a></li><li><a href="/guardian/docs">Guardian API</a></li><li><a href="/about/">Engine overview</a></li><li><a href="https://github.com/Laukikrathod2007/build2026">GitHub</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="https://github.com/Laukikrathod2007">About the author</a></li><li><a href="mailto:contact@paykavach.io">Contact</a></li></ul></div>
+  </div>
+  <div class="pk-footer-bottom">
+    <span>© 2026 PayKavach · Built by Laukik Rathod</span>
+    <span class="pk-status"><i></i><span id="pk-status-text">All systems operational</span></span>
+  </div>
+  <!-- Dotted landscape texture -->
+  <svg class="pk-landscape" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="pk-fdots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="#ff8a3d"/></pattern>
+      <pattern id="pk-fdots2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1.1" fill="#9a7bff"/></pattern>
+      <linearGradient id="pk-ffade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <mask id="pk-fmask"><rect width="1200" height="220" fill="url(#pk-ffade)"/></mask>
+    </defs>
+    <g mask="url(#pk-fmask)">
+      <path d="M0 150 C 160 90 300 120 440 100 S 760 60 900 96 S 1100 130 1200 110 V220 H0Z" fill="url(#pk-fdots2)" opacity=".55"/>
+      <path d="M0 175 C 200 130 360 160 560 140 S 880 110 1040 150 S 1160 170 1200 160 V220 H0Z" fill="url(#pk-fdots)" opacity=".75"/>
+    </g>
+  </svg>
+</footer>
