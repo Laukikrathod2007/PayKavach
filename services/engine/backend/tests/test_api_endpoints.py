@@ -173,3 +173,10 @@ def test_qr_parse_valid_amount(client):
     res = client.post("/api/ecosystem/qr/parse", json={"raw_uri": "upi://pay?pa=a@oksbi&pn=A&am=250.50"})
     assert res.status_code == 200
     assert res.json()["amount_rupees"] == 250.5
+
+
+def test_money_endpoints_reject_negative_amounts(client):
+    assert client.post('/api/ecosystem/upi/pay', json={'trace_id': 't', 'txn_id': 'x', 'amount_rupees': -5}).status_code == 422
+    assert client.post('/api/ecosystem/cards/checkout', json={'amount_rupees': -1}).status_code == 422
+    nb = {'beneficiary_account_id': 'acc_x', 'amount_rupees': -1}
+    assert client.post('/api/ecosystem/netbanking/transfer', json=nb).status_code == 422

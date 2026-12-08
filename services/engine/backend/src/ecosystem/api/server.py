@@ -47,6 +47,13 @@ def get_db():
         session.close()
 
 
+def _paise_or_422(amount_rupees: float) -> int:
+    """Convert a client-supplied rupee amount, rejecting negative and non-finite values."""
+    if not math.isfinite(amount_rupees) or amount_rupees < 0:
+        raise HTTPException(status_code=422, detail="INVALID_AMOUNT")
+    return to_paise(amount_rupees)
+
+
 # --- Models for requests ---------------------------------------------------
 
 
@@ -246,7 +253,7 @@ def upi_val_add(req: ValAddRequest, session: Session = Depends(get_db)):
 
 @router.post("/upi/pay")
 def upi_pay(req: PayRequest, session: Session = Depends(get_db)):
-    amount_paise = to_paise(req.amount_rupees)
+    amount_paise = _paise_or_422(req.amount_rupees)
     pin_ok = req.pin == "1234"
     res = switch.handle_req_pay(
         session,
@@ -263,7 +270,7 @@ def upi_pay(req: PayRequest, session: Session = Depends(get_db)):
 @router.post("/cards/checkout")
 def card_checkout(req: CardCheckoutRequest, session: Session = Depends(get_db)):
     tid = req.trace_id or f"trc_{uuid.uuid4().hex[:8]}"
-    amount_paise = to_paise(req.amount_rupees)
+    amount_paise = _paise_or_422(req.amount_rupees)
     res = handle_card_checkout(
         session,
         trace_id=tid,
@@ -279,7 +286,7 @@ def card_checkout(req: CardCheckoutRequest, session: Session = Depends(get_db)):
 @router.post("/netbanking/transfer")
 def netbanking_transfer(req: NetBankingTransferRequest, session: Session = Depends(get_db)):
     tid = req.trace_id or f"trc_{uuid.uuid4().hex[:8]}"
-    amount_paise = to_paise(req.amount_rupees)
+    amount_paise = _paise_or_422(req.amount_rupees)
     res = netbanking.transfer_funds(
         session,
         trace_id=tid,
