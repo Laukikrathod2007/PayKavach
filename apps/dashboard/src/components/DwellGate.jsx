@@ -90,7 +90,7 @@ export default function DwellGate({ action, onComplete }) {
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-danger-400 mt-0.5">•</span>
-                <span>Requests to pay "urgently" or face consequences</span>
+                <span>Requests to pay &ldquo;urgently&rdquo; or face consequences</span>
               </li>
               <li className="flex items-start space-x-2">
                 <span className="text-danger-400 mt-0.5">•</span>
