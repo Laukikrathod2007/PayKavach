@@ -8,7 +8,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react'
-import { Phone, PhoneOff, PhoneCall, Mic, MicOff, Volume2 } from 'lucide-react'
+import { Phone, PhoneOff, Mic, MicOff, Volume2 } from 'lucide-react'
 import { guardianApi } from '../services/api'
 
 const CALL_SCRIPT = [

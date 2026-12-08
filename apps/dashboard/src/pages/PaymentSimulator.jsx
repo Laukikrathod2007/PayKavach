@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { AlertTriangle, CheckCircle, Shield, Clock, User, IndianRupee, MessageSquare, Mic, Eye, Phone, Video } from 'lucide-react'
 import { calculateRiskScore } from '../utils/riskCalculator'
 import { guardianApi, dossierToAnalysis } from '../services/api'

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Shield, ArrowDown, Zap, Eye, Lock, Brain, ChevronRight, Terminal, Activity } from 'lucide-react'
+import { Shield, ArrowDown, Zap, Eye, Lock, Brain, Terminal } from 'lucide-react'
 import MorphingShield from '../components/MorphingShield'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
