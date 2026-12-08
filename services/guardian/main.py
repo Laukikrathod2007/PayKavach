@@ -81,7 +81,7 @@ def analyze_payment(payment: PaymentRequest):
         return dossier
     except Exception as e:
         logger.exception(f"Analysis failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal error while processing the request")
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -106,7 +106,7 @@ async def launch_video_guardian(request: EmergencyCallRequest):
         return session
     except Exception as e:
         logger.exception(f"TruGen session creation failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal error while processing the request")
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -133,7 +133,7 @@ async def trigger_emergency_call(request: EmergencyCallRequest):
         return result
     except Exception as e:
         logger.exception(f"Vapi call failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal error while processing the request")
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -152,7 +152,7 @@ async def analyze_incident(request: ProblemUploadRequest):
         return analysis
     except Exception as e:
         logger.exception(f"Incident analysis failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal error while processing the request")
 
 
 @app.post("/incident/video", response_model=TruGenSessionResponse)
@@ -167,7 +167,7 @@ async def launch_incident_video(request: ProblemUploadRequest):
         return session
     except Exception as e:
         logger.exception(f"Incident video launch failed: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Internal error while processing the request")
 
 
 # ────────────────────────────────────────────────────────────────────────────

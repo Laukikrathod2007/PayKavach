@@ -54,3 +54,14 @@ def test_recorded_decision_is_returned_with_dossier(client):
     body = client.get('/dossier/dec-3').json()
     assert body['final_action'] == 'BLOCK'
     assert body['resolution_note'] == 'called my bank'
+
+def test_internal_errors_do_not_leak_details(client, monkeypatch):
+    from guardian.main import GuardianOrchestrator
+
+    def boom(_payment):
+        raise RuntimeError('secret-db-password')
+
+    monkeypatch.setattr(GuardianOrchestrator, 'evaluate', staticmethod(boom))
+    res = client.post('/analyze', json=payload(transaction_id='err-1'))
+    assert res.status_code == 500
+    assert 'secret-db-password' not in res.text
