@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import datetime as dt
+import hmac
 import math
+import os
 import uuid
 from typing import Any, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -37,6 +39,19 @@ from ecosystem.scenarios import runner, seed
 from ecosystem.traces import get_recent_traces, get_trace_events
 
 router = APIRouter(prefix="/api/ecosystem", tags=["ecosystem"])
+
+
+def require_admin(x_admin_token: Optional[str] = Header(default=None)) -> None:
+    """Guard for destructive endpoints (reset, kill-switch).
+
+    Open by default so the local demo works unchanged. When PAYKAVACH_ADMIN_TOKEN is set,
+    callers must send the same value in the X-Admin-Token header.
+    """
+    expected = os.environ.get("PAYKAVACH_ADMIN_TOKEN")
+    if not expected:
+        return
+    if not x_admin_token or not hmac.compare_digest(x_admin_token, expected):
+        raise HTTPException(status_code=401, detail="ADMIN_TOKEN_REQUIRED")
 
 
 def get_db():
@@ -177,7 +192,7 @@ def check_balance_api(req: CheckBalanceRequest, session: Session = Depends(get_d
     }
 
 
-@router.post("/reset-and-seed")
+@router.post("/reset-and-seed", dependencies=[Depends(require_admin)])
 def reset_and_seed():
     seed.init_and_seed()
     return {"success": True, "message": "Ecosystem database reset and seeded successfully."}
@@ -432,7 +447,7 @@ def get_campaigns(session: Session = Depends(get_db)):
     return switch.get_active_campaigns(session)
 
 
-@router.post("/npci/kill-switch")
+@router.post("/npci/kill-switch", dependencies=[Depends(require_admin)])
 def post_kill_switch(req: KillSwitchRequest, session: Session = Depends(get_db)):
     """Feature #33: Central Nationwide Kill-Switch."""
     res = switch.execute_nationwide_kill_switch(
@@ -756,7 +771,7 @@ def cbs_history_compat(account_id: str, session: Session = Depends(get_db)):
     return get_statement(account_id, session)
 
 
-@router.post("/system/reset")
+@router.post("/system/reset", dependencies=[Depends(require_admin)])
 def system_reset_compat():
     return reset_and_seed()
 
@@ -766,7 +781,7 @@ def campaigns_compat(session: Session = Depends(get_db)):
     return get_campaigns(session)
 
 
-@router.post("/kill-switch")
+@router.post("/kill-switch", dependencies=[Depends(require_admin)])
 def kill_switch_compat(req: KillSwitchRequest, session: Session = Depends(get_db)):
     return post_kill_switch(req, session)
 
