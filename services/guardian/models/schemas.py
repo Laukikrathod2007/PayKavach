@@ -76,6 +76,8 @@ class RiskDossier(BaseModel):
     txn_signals: AgentSignal
     recipient_signals: AgentSignal
     intent_signals: AgentSignal
+    final_action: Optional[ActionDecision] = Field(None, description="Human's final decision, once recorded")
+    resolution_note: Optional[str] = None
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
 class TruGenSessionResponse(BaseModel):

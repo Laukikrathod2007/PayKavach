@@ -47,3 +47,10 @@ def test_decision_rejects_unknown_action(client):
 
 def test_decision_unknown_transaction_is_404(client):
     assert client.post('/decision/does-not-exist', json={'action': 'ALLOW'}).status_code == 404
+
+def test_recorded_decision_is_returned_with_dossier(client):
+    client.post('/analyze', json=payload(transaction_id='dec-3'))
+    client.post('/decision/dec-3', json={'action': 'BLOCK', 'reason': 'called my bank'})
+    body = client.get('/dossier/dec-3').json()
+    assert body['final_action'] == 'BLOCK'
+    assert body['resolution_note'] == 'called my bank'
