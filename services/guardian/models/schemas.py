@@ -36,16 +36,16 @@ class UserProfile(BaseModel):
     vulnerability_notes: Optional[str] = None
 
 class PaymentRequest(BaseModel):
-    transaction_id: str = Field(..., description="Unique transaction ID")
+    transaction_id: str = Field(..., min_length=1, max_length=128, description="Unique transaction ID")
     user_id: Optional[str] = Field("usr_default", description="ID of sender")
     user_phone: Optional[str] = Field(None, description="Sender contact phone for emergency call")
     user_name: Optional[str] = Field("User", description="Name of sender")
     user_profile: Optional[UserProfile] = Field(default_factory=UserProfile, description="Dynamic user profile baseline")
-    amount: float = Field(..., description="Transaction amount")
+    amount: float = Field(..., gt=0, allow_inf_nan=False, description="Transaction amount (must be positive)")
     currency: str = Field("INR", description="Currency")
-    recipient_id: str = Field(..., description="UPI ID, Account No, or VPA")
+    recipient_id: str = Field(..., min_length=1, max_length=256, description="UPI ID, Account No, or VPA")
     recipient_name: str = Field(..., description="Name of recipient")
-    payment_note: Optional[str] = Field("", description="Transaction remarks/description")
+    payment_note: Optional[str] = Field("", max_length=500, description="Transaction remarks/description")
     device_id: Optional[str] = Field("dev_default", description="Device fingerprint")
     timestamp: datetime = Field(default_factory=datetime.utcnow)
 
@@ -97,7 +97,7 @@ class EmergencyCallResponse(BaseModel):
 class ProblemUploadRequest(BaseModel):
     user_name: Optional[str] = "User"
     user_phone: Optional[str] = None
-    problem_text: str = Field(..., description="Raw text of the problem: SMS, chat transcript, email, or user complaint")
+    problem_text: str = Field(..., min_length=1, max_length=200000, description="Raw text of the problem: SMS, chat transcript, email, or user complaint")
     source_channel: Optional[str] = Field("text", description="whatsapp, sms, phone_call, email, document_ocr")
     media_url: Optional[str] = None
 
