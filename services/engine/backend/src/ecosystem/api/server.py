@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import math
 import uuid
 from typing import Any, Optional
 
@@ -617,11 +618,20 @@ def parse_qr_endpoint(req: QrParseRequest):
     note = params.get("tn", [""])[0]
     mc = params.get("mc", ["0000"])[0]
 
+    amount_rupees = None
+    if amount_str:
+        try:
+            amount_rupees = float(amount_str)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="INVALID_QR_AMOUNT")
+        if not math.isfinite(amount_rupees) or amount_rupees < 0:
+            raise HTTPException(status_code=422, detail="INVALID_QR_AMOUNT")
+
     return {
         "raw_uri": uri,
         "payee_vpa": payee_vpa,
         "payee_name": urllib.parse.unquote_plus(payee_name),
-        "amount_rupees": float(amount_str) if amount_str else None,
+        "amount_rupees": amount_rupees,
         "note": urllib.parse.unquote_plus(note),
         "mc": mc,
         "signal": signal.model_dump() if signal else None,
