@@ -180,3 +180,15 @@ def test_money_endpoints_reject_negative_amounts(client):
     assert client.post('/api/ecosystem/cards/checkout', json={'amount_rupees': -1}).status_code == 422
     nb = {'beneficiary_account_id': 'acc_x', 'amount_rupees': -1}
     assert client.post('/api/ecosystem/netbanking/transfer', json=nb).status_code == 422
+
+
+def test_wrong_pin_is_rejected(client):
+    res = client.post('/api/ecosystem/upi/check-balance', json={'account_id': 'acc_aarav_sbi', 'pin': '0000'})
+    assert res.status_code == 403
+    assert res.json()['detail'] == 'INCORRECT_UPI_PIN'
+
+
+def test_login_failure_does_not_reveal_credentials(client):
+    res = client.post('/api/ecosystem/auth/login', json={'username': 'android1', 'password': 'nope'})
+    assert res.status_code == 401
+    assert '1234' not in res.text and 'soc123' not in res.text
