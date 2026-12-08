@@ -61,7 +61,7 @@ export default function EmergencyCallDemo({ amount = '50,000', recipient = 'Unkn
       .catch((err) => console.warn('Vapi call unavailable, demo only:', err.message))
   }, [transactionId])
   const [transcript, setTranscript] = useState([])
-  const [currentText, setCurrentText] = useState('')
+  const [, setCurrentText] = useState('')
   const [elapsed, setElapsed] = useState(0)
   const [isMuted, setIsMuted] = useState(false)
   const [ringCount, setRingCount] = useState(0)

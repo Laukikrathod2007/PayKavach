@@ -127,7 +127,7 @@ export default function AuditHistory() {
               </tr>
             </thead>
             <tbody>
-              {filteredData.map((item, idx) => (
+              {filteredData.map((item) => (
                 <tr key={item.id} className="border-b border-slate-800 hover:bg-slate-800/30 transition-colors">
                   <td className="p-4">
                     <div className="flex items-center space-x-2">
