@@ -16,7 +16,15 @@ from sqlalchemy.orm import Session
 from ecosystem import events
 from ecosystem.banks import cbs, netbanking
 from ecosystem.cards.acs import handle_card_checkout
-from ecosystem.config import format_inr, to_paise, to_rupees
+from ecosystem.config import (
+    DEMO_ANALYST_PASSWORD,
+    DEMO_CITIZEN_PASSWORD,
+    DEMO_PIN,
+    format_inr,
+    secrets_match,
+    to_paise,
+    to_rupees,
+)
 from ecosystem.db import SessionLocal
 from ecosystem.models import (
     Account,
@@ -72,7 +80,7 @@ class PayRequest(BaseModel):
     txn_id: str
     amount_rupees: float
     user_acknowledged: bool = False
-    pin: str = "1234"
+    pin: str = DEMO_PIN
 
 
 class CardCheckoutRequest(BaseModel):
@@ -106,7 +114,7 @@ class LoginRequest(BaseModel):
 
 class CheckBalanceRequest(BaseModel):
     account_id: str = "acc_aarav_sbi"
-    pin: str = "1234"
+    pin: str = DEMO_PIN
 
 
 class KillSwitchRequest(BaseModel):
@@ -124,7 +132,7 @@ class QrParseRequest(BaseModel):
 
 @router.post("/auth/login")
 def login(req: LoginRequest, session: Session = Depends(get_db)):
-    if req.username == "android1" and req.password == "1234":
+    if req.username == "android1" and secrets_match(req.password, DEMO_CITIZEN_PASSWORD):
         acc = session.get(Account, "acc_aarav_sbi")
         cust = session.get(Customer, "cust_aarav")
         return {
@@ -144,7 +152,7 @@ def login(req: LoginRequest, session: Session = Depends(get_db)):
                 "vpa": "aarav@oksbi",
             },
         }
-    if req.username == "analyst" and req.password == "soc123":
+    if req.username == "analyst" and secrets_match(req.password, DEMO_ANALYST_PASSWORD):
         return {
             "success": True,
             "token": "sess_analyst_verified_jwt",
@@ -164,13 +172,13 @@ def login(req: LoginRequest, session: Session = Depends(get_db)):
         }
     raise HTTPException(
         status_code=401,
-        detail="Invalid credentials. Use android1 / 1234 (citizen) or analyst / soc123 (SOC).",
+        detail="INVALID_CREDENTIALS",
     )
 
 
 @router.post("/upi/check-balance")
 def check_balance_api(req: CheckBalanceRequest, session: Session = Depends(get_db)):
-    if req.pin != "1234":
+    if not secrets_match(req.pin, DEMO_PIN):
         raise HTTPException(status_code=403, detail="INCORRECT_UPI_PIN")
     acc = session.get(Account, req.account_id)
     if not acc:
@@ -254,7 +262,7 @@ def upi_val_add(req: ValAddRequest, session: Session = Depends(get_db)):
 @router.post("/upi/pay")
 def upi_pay(req: PayRequest, session: Session = Depends(get_db)):
     amount_paise = _paise_or_422(req.amount_rupees)
-    pin_ok = req.pin == "1234"
+    pin_ok = secrets_match(req.pin, DEMO_PIN)
     res = switch.handle_req_pay(
         session,
         trace_id=req.trace_id,
@@ -731,7 +739,7 @@ def transactions_initiate_compat(req: InitiateTxnRequest, session: Session = Dep
 class ExecuteTxnRequest(BaseModel):
     txn_id: str
     trace_id: str
-    pin: str = "1234"
+    pin: str = DEMO_PIN
     amount: Optional[float] = None
     user_acknowledged: bool = False
 
