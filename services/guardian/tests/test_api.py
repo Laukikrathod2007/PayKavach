@@ -32,3 +32,18 @@ def test_analyze_rejects_oversized_note(client):
 
 def test_analyze_rejects_empty_transaction_id(client):
     assert client.post("/analyze", json=payload(transaction_id="")).status_code == 422
+
+def test_decision_records_valid_action(client):
+    client.post('/analyze', json=payload(transaction_id='dec-1'))
+    res = client.post('/decision/dec-1', json={'action': 'BLOCK', 'reason': 'looks like a scam'})
+    assert res.status_code == 200
+    assert res.json()['action'] == 'BLOCK'
+
+
+def test_decision_rejects_unknown_action(client):
+    client.post('/analyze', json=payload(transaction_id='dec-2'))
+    assert client.post('/decision/dec-2', json={'action': 'HACK'}).status_code == 422
+
+
+def test_decision_unknown_transaction_is_404(client):
+    assert client.post('/decision/does-not-exist', json={'action': 'ALLOW'}).status_code == 404

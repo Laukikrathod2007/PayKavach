@@ -9,7 +9,7 @@ Run with:
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 import logging
 import uuid
@@ -18,7 +18,7 @@ from .models.schemas import (
     PaymentRequest, RiskDossier,
     ProblemUploadRequest, IncidentAnalysis,
     EmergencyCallRequest, EmergencyCallResponse,
-    TruGenSessionResponse, UserProfile
+    TruGenSessionResponse, UserProfile, ActionDecision
 )
 from .agents.orchestrator import GuardianOrchestrator
 from .agents.incident_agent import IncidentAnalyzer
@@ -176,16 +176,17 @@ async def launch_incident_video(request: ProblemUploadRequest):
 # ────────────────────────────────────────────────────────────────────────────
 
 class DecisionUpdate(BaseModel):
-    action: str       # ALLOW, BLOCK, VERIFY
-    reason: Optional[str] = ""
+    action: ActionDecision
+    reason: Optional[str] = Field("", max_length=500)
 
 @app.post("/decision/{transaction_id}")
 def update_decision(transaction_id: str, body: DecisionUpdate):
     """
     Records the human's final override decision after the intervention.
     """
-    SessionStore.update_decision(transaction_id, body.action, body.reason)
-    return {"status": "recorded", "transaction_id": transaction_id, "action": body.action}
+    if not SessionStore.update_decision(transaction_id, body.action.value, body.reason or ""):
+        raise HTTPException(status_code=404, detail=f"No dossier found for transaction {transaction_id}")
+    return {"status": "recorded", "transaction_id": transaction_id, "action": body.action.value}
 
 
 # ────────────────────────────────────────────────────────────────────────────

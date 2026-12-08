@@ -24,9 +24,12 @@ class SessionStore:
         return RiskDossier.model_validate(raw)
 
     @staticmethod
-    def update_decision(transaction_id: str, final_action: str, reason: str = ""):
+    def update_decision(transaction_id: str, final_action: str, reason: str = "") -> bool:
+        """Record the human decision. Returns False when the transaction is unknown."""
         key = f"guardian:txn:{transaction_id}"
         if key in _memory_cache:
             _memory_cache[key]["final_action"] = final_action
             _memory_cache[key]["resolution_note"] = reason
             logger.info(f"Updated final decision for {transaction_id}: {final_action}")
+            return True
+        return False
