@@ -45,9 +45,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Browsers on the same origin (the unified deployment) and the Vite dev proxy need no CORS.
+# Cross-origin callers must be listed in PAYKAVACH_CORS_ORIGINS (comma separated).
+_DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173"
+CORS_ORIGINS = [
+    o.strip() for o in os.environ.get("PAYKAVACH_CORS_ORIGINS", _DEFAULT_CORS_ORIGINS).split(",") if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

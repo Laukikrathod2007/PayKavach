@@ -173,3 +173,17 @@ def test_qr_parse_valid_amount(client):
     res = client.post("/api/ecosystem/qr/parse", json={"raw_uri": "upi://pay?pa=a@oksbi&pn=A&am=250.50"})
     assert res.status_code == 200
     assert res.json()["amount_rupees"] == 250.5
+
+
+def test_cors_rejects_unlisted_origin(client):
+    res = client.options(
+        '/healthz', headers={'Origin': 'http://evil.example', 'Access-Control-Request-Method': 'GET'}
+    )
+    assert 'access-control-allow-origin' not in res.headers
+
+
+def test_cors_allows_local_dev_origin(client):
+    res = client.options(
+        '/healthz', headers={'Origin': 'http://localhost:5173', 'Access-Control-Request-Method': 'GET'}
+    )
+    assert res.headers.get('access-control-allow-origin') == 'http://localhost:5173'
