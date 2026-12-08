@@ -1,18 +1,23 @@
-import json
 import logging
-from typing import Optional, Dict
+from collections import OrderedDict
+from typing import Optional
 from ..models.schemas import RiskDossier
 
 logger = logging.getLogger(__name__)
 
-# In-memory fast cache with fallback support
-_memory_cache: Dict[str, dict] = {}
+# In-memory cache. Bounded so a long-running process cannot grow without limit;
+# the least recently used dossier is dropped first.
+MAX_CACHED_DOSSIERS = 5000
+_memory_cache: "OrderedDict[str, dict]" = OrderedDict()
 
 class SessionStore:
     @staticmethod
     def save_dossier(dossier: RiskDossier) -> None:
         key = f"guardian:txn:{dossier.transaction_id}"
         _memory_cache[key] = dossier.model_dump(mode="json")
+        _memory_cache.move_to_end(key)
+        while len(_memory_cache) > MAX_CACHED_DOSSIERS:
+            _memory_cache.popitem(last=False)
         logger.info(f"Saved risk dossier to session store for txn: {dossier.transaction_id}")
 
     @staticmethod
@@ -21,6 +26,7 @@ class SessionStore:
         raw = _memory_cache.get(key)
         if not raw:
             return None
+        _memory_cache.move_to_end(key)
         return RiskDossier.model_validate(raw)
 
     @staticmethod
