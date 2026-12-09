@@ -1,0 +1,67 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from guardian.main import app
+
+
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+
+def payload(**overrides):
+    data = {"transaction_id": "api-1", "amount": 500, "recipient_id": "friend@okaxis", "recipient_name": "Friend"}
+    data.update(overrides)
+    return data
+
+
+def test_analyze_returns_dossier(client):
+    res = client.post("/analyze", json=payload())
+    assert res.status_code == 200
+    assert res.json()["transaction_id"] == "api-1"
+
+
+@pytest.mark.parametrize("amount", [0, -100])
+def test_analyze_rejects_non_positive_amount(client, amount):
+    assert client.post("/analyze", json=payload(amount=amount)).status_code == 422
+
+
+def test_analyze_rejects_oversized_note(client):
+    assert client.post("/analyze", json=payload(payment_note="x" * 501)).status_code == 422
+
+
+def test_analyze_rejects_empty_transaction_id(client):
+    assert client.post("/analyze", json=payload(transaction_id="")).status_code == 422
+
+def test_decision_records_valid_action(client):
+    client.post('/analyze', json=payload(transaction_id='dec-1'))
+    res = client.post('/decision/dec-1', json={'action': 'BLOCK', 'reason': 'looks like a scam'})
+    assert res.status_code == 200
+    assert res.json()['action'] == 'BLOCK'
+
+
+def test_decision_rejects_unknown_action(client):
+    client.post('/analyze', json=payload(transaction_id='dec-2'))
+    assert client.post('/decision/dec-2', json={'action': 'HACK'}).status_code == 422
+
+
+def test_decision_unknown_transaction_is_404(client):
+    assert client.post('/decision/does-not-exist', json={'action': 'ALLOW'}).status_code == 404
+
+def test_recorded_decision_is_returned_with_dossier(client):
+    client.post('/analyze', json=payload(transaction_id='dec-3'))
+    client.post('/decision/dec-3', json={'action': 'BLOCK', 'reason': 'called my bank'})
+    body = client.get('/dossier/dec-3').json()
+    assert body['final_action'] == 'BLOCK'
+    assert body['resolution_note'] == 'called my bank'
+
+def test_internal_errors_do_not_leak_details(client, monkeypatch):
+    from guardian.main import GuardianOrchestrator
+
+    def boom(_payment):
+        raise RuntimeError('secret-db-password')
+
+    monkeypatch.setattr(GuardianOrchestrator, 'evaluate', staticmethod(boom))
+    res = client.post('/analyze', json=payload(transaction_id='err-1'))
+    assert res.status_code == 500
+    assert 'secret-db-password' not in res.text
