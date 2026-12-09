@@ -8,14 +8,14 @@ class RecipientAgent:
     def analyze(payment: PaymentRequest) -> AgentSignal:
         findings = []
         score = 5.0
-        rec_id = payment.recipient_id.lower()
+        rec_id = payment.recipient_id.strip().lower()
         rec_name = payment.recipient_name.lower()
 
         profile = payment.user_profile
-        frequent = [c.lower() for c in (profile.frequent_counterparties if profile else [])]
+        frequent = {c.strip().lower() for c in (profile.frequent_counterparties if profile else [])}
 
         # Frequent trusted counterparty check (Lowers false positive friction)
-        if rec_id in frequent or any(rec_id in c for c in frequent):
+        if rec_id in frequent:
             return AgentSignal(
                 agent_name="RecipientIntelligenceAgent",
                 risk_score=0.0,

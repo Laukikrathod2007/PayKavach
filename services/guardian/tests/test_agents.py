@@ -60,3 +60,16 @@ def test_recipient_scam_keyword_and_numeric_vpa_raise_score():
     plain = RecipientAgent.analyze(make_payment())
     assert keyword.risk_score > plain.risk_score
     assert numeric.risk_score > plain.risk_score
+
+
+def test_recipient_partial_id_is_not_treated_as_trusted():
+    profile = UserProfile(frequent_counterparties=["friend@okaxis"])
+    for partial in ("friend", "@okaxis", "f"):
+        sig = RecipientAgent.analyze(make_payment(recipient_id=partial, user_profile=profile))
+        assert not sig.metadata.get("trusted_counterparty"), partial
+
+
+def test_recipient_trusted_match_ignores_case_and_spaces():
+    profile = UserProfile(frequent_counterparties=["Friend@OkAxis"])
+    sig = RecipientAgent.analyze(make_payment(recipient_id=" friend@okaxis ", user_profile=profile))
+    assert sig.metadata.get("trusted_counterparty") is True
