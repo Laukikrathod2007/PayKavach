@@ -1,7 +1,12 @@
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from enum import Enum
-from datetime import datetime
+from datetime import datetime, timezone
+
+
+def _utc_now() -> datetime:
+    """Timezone-aware UTC now (datetime.utcnow is deprecated and returns a naive value)."""
+    return datetime.now(timezone.utc)
 
 class RiskLevel(str, Enum):
     LOW = "LOW"
@@ -47,7 +52,7 @@ class PaymentRequest(BaseModel):
     recipient_name: str = Field(..., description="Name of recipient")
     payment_note: Optional[str] = Field("", max_length=500, description="Transaction remarks/description")
     device_id: Optional[str] = Field("dev_default", description="Device fingerprint")
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=_utc_now)
 
 class AgentSignal(BaseModel):
     agent_name: str
@@ -78,7 +83,7 @@ class RiskDossier(BaseModel):
     intent_signals: AgentSignal
     final_action: Optional[ActionDecision] = Field(None, description="Human's final decision, once recorded")
     resolution_note: Optional[str] = None
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=_utc_now)
 
 class TruGenSessionResponse(BaseModel):
     session_id: str
@@ -116,5 +121,5 @@ class IncidentAnalysis(BaseModel):
     immediate_guidance: str
     aria_first_message: str
     guardian_prompt: str
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=_utc_now)
 
