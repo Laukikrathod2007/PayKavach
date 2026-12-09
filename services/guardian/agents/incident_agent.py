@@ -41,6 +41,13 @@ SCAM_PATTERNS = {
     }
 }
 
+def _mentions(text: str, keyword: str) -> bool:
+    """Whole-word / whole-phrase match (plus plain s/es/ed/ing endings, so 'arrest'
+    still matches 'arrested'), so 'court' does not fire on 'courtesy'
+    or 'meter' on 'kilometer'."""
+    return re.search(r"(?<!\w)" + re.escape(keyword) + r"(?:s|es|ed|ing)?(?!\w)", text) is not None
+
+
 class IncidentAnalyzer:
     @staticmethod
     def analyze_uploaded_problem(request: ProblemUploadRequest) -> IncidentAnalysis:
@@ -55,7 +62,7 @@ class IncidentAnalyzer:
         risk_score = 50.0
 
         for cat_name, data in SCAM_PATTERNS.items():
-            if any(k in text for k in data["keywords"]):
+            if any(_mentions(text, k) for k in data["keywords"]):
                 matched_category = cat_name
                 entity = data["entity"]
                 tactic = data["tactic"]
