@@ -78,3 +78,13 @@ def test_call_accepts_e164_phone(client):
     res = client.post("/aria/call", json={"transaction_id": "call-2", "phone_number": "+919820011223"})
     assert res.status_code == 200
     assert res.json()["phone_number"] == "+919820011223"
+
+
+def test_health_handles_unset_keys(client, monkeypatch):
+    from guardian.config import settings
+
+    monkeypatch.setattr(settings, "vapi_api_key", None)
+    monkeypatch.setattr(settings, "trugen_api_key", "")
+    body = client.get("/health").json()
+    assert body["vapi_configured"] is False
+    assert body["trugen_configured"] is False

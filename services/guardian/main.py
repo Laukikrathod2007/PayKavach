@@ -50,13 +50,18 @@ app.add_middleware(
 # HEALTH
 # ────────────────────────────────────────────────────────────────────────────
 
+def _is_real_key(value: Optional[str]) -> bool:
+    """True for a real credential; False for unset, empty or placeholder (dev_/your_) values."""
+    return bool(value) and not value.startswith(("dev_", "your_"))
+
+
 @app.get("/health")
 def health():
     return {
         "status": "operational",
         "service": "PayKavach Guardian",
-        "vapi_configured": not settings.vapi_api_key.startswith("dev_"),
-        "trugen_configured": not settings.trugen_api_key.startswith("dev_"),
+        "vapi_configured": _is_real_key(settings.vapi_api_key),
+        "trugen_configured": _is_real_key(settings.trugen_api_key),
         "deepgram_configured": deepgram.is_configured(),
     }
 
