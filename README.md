@@ -638,6 +638,16 @@ cp services/engine/.env.example services/engine/.env      # optional Gemini key
 
 > **Demo mode**: Without real keys, all calls return high-fidelity simulated responses. The full demo works out of the box.
 
+#### Security settings for shared deployments
+
+The defaults keep the local demo friction-free. Set these on any instance other people can reach:
+
+| Variable | Service | Effect |
+|:---|:---|:---|
+| `PAYKAVACH_CORS_ORIGINS` | engine | Comma-separated browser origins allowed cross-origin. Default: localhost:3000/5173 only. |
+| `PAYKAVACH_ADMIN_TOKEN` | engine | Requires `X-Admin-Token` on reset and kill-switch endpoints. Unset = open. |
+| `PAYKAVACH_DEMO_PIN`, `PAYKAVACH_DEMO_CITIZEN_PASSWORD`, `PAYKAVACH_DEMO_ANALYST_PASSWORD` | engine | Override the demo UPI PIN and logins (defaults `1234` / `1234` / `soc123`). |
+
 ### 5. Test Scenarios
 
 ```bash
