@@ -11,3 +11,4 @@ tmp
 **/.env
 **/*.db
 services/engine/backend/tests
+services/guardian/tests
