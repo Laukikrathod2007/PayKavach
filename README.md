@@ -638,6 +638,16 @@ cp services/engine/.env.example services/engine/.env      # optional Gemini key
 
 > **Demo mode**: Without real keys, all calls return high-fidelity simulated responses. The full demo works out of the box.
 
+#### Security settings for shared deployments
+
+The defaults keep the local demo friction-free. Set these on any instance other people can reach:
+
+| Variable | Service | Effect |
+|:---|:---|:---|
+| `PAYKAVACH_CORS_ORIGINS` | engine | Comma-separated browser origins allowed cross-origin. Default: localhost:3000/5173 only. |
+| `PAYKAVACH_ADMIN_TOKEN` | engine | Requires `X-Admin-Token` on reset and kill-switch endpoints. Unset = open. |
+| `PAYKAVACH_DEMO_PIN`, `PAYKAVACH_DEMO_CITIZEN_PASSWORD`, `PAYKAVACH_DEMO_ANALYST_PASSWORD` | engine | Override the demo UPI PIN and logins (defaults `1234` / `1234` / `soc123`). |
+
 ### 5. Test Scenarios
 
 ```bash
@@ -662,6 +672,23 @@ curl -X POST http://localhost:8001/aria/video -H "Content-Type: application/json
 curl -X POST http://localhost:8001/aria/call -H "Content-Type: application/json" \
   -d '{"transaction_id":"txn_002","phone_number":"+91XXXXXXXXXX"}'
 ```
+
+### 6. Run the Tests
+
+```bash
+pip install pytest
+
+# Engine: 50+ tests, run against a throwaway SQLite file (your ecosystem.db is untouched)
+cd services/engine/backend && python -m pytest -q
+
+# Guardian: agents, orchestrator, API validation, session store, lookup cache (fully offline)
+cd services/guardian && python -m pytest -q
+
+# Dashboard lint and production build
+cd apps/dashboard && npm run lint && npm run build
+```
+
+The same three checks run in GitHub Actions on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ---
 
