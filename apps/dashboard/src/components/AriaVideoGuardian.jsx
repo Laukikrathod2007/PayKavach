@@ -8,7 +8,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react'
-import { X, Mic, MicOff, Volume2, VolumeX, Shield, AlertTriangle, PhoneCall } from 'lucide-react'
+import { X, Mic, MicOff, Volume2, VolumeX, AlertTriangle, PhoneCall } from 'lucide-react'
 import { guardianApi } from '../services/api'
 
 /* ── Context-aware Aria scripts based on risk level ─────────────── */

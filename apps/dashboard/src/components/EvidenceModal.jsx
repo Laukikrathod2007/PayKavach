@@ -39,7 +39,7 @@ export default function EvidenceModal({ analysis, transaction, onClose }) {
                 'bg-primary-500/10 border-primary-500/30'
               }`}>
                 <p className="text-slate-200 leading-relaxed">
-                  {getExecutiveSummary(analysis, transaction)}
+                  {getExecutiveSummary(analysis)}
                 </p>
               </div>
             </section>
@@ -140,7 +140,7 @@ function AgentCard({ name, verdict, confidence }) {
   )
 }
 
-function getExecutiveSummary(analysis, transaction) {
+function getExecutiveSummary(analysis) {
   if (analysis.action === 'BLOCK') {
     return `This transaction has been automatically BLOCKED due to critical security concerns. Our multi-agent system detected ${analysis.factors.length} high-severity risk factors with a combined risk score of ${analysis.score}/100. The payment cannot proceed to protect you from potential fraud.`
   }

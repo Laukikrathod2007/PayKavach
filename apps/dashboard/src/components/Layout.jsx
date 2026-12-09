@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Shield, Home, CreditCard, FileText, Settings, AlertTriangle, Zap, GitBranch, Globe } from 'lucide-react'
+import { Home, CreditCard, FileText, Settings, AlertTriangle, Zap, GitBranch, Globe } from 'lucide-react'
 import { cn } from '../utils/cn'
 
 export default function Layout({ children }) {

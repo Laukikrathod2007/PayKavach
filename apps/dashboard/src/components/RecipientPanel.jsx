@@ -1,6 +1,6 @@
 import { User, Building, Landmark, AlertTriangle, CheckCircle, HelpCircle } from 'lucide-react'
 
-export default function RecipientPanel({ recipientUPI, category }) {
+export default function RecipientPanel({ recipientUPI }) {
   const getCategoryInfo = () => {
     if (recipientUPI.includes('merchant') || recipientUPI.includes('@paytm')) {
       return {

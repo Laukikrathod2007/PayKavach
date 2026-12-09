@@ -1,4 +1,4 @@
-import { Shield, TrendingUp, AlertTriangle, CheckCircle, Clock } from 'lucide-react'
+import { Shield, TrendingUp, CheckCircle, Clock } from 'lucide-react'
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 
 const stats = [

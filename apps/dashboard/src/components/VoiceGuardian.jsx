@@ -203,7 +203,7 @@ export default function VoiceGuardian({ transactionId, onClose }) {
               ) : transcript ? (
                 <div className="space-y-1">
                   <p className="text-white font-semibold">You said:</p>
-                  <p className="text-sm text-slate-400 italic">"{transcript}"</p>
+                  <p className="text-sm text-slate-400 italic">&ldquo;{transcript}&rdquo;</p>
                 </div>
               ) : (
                 <div className="space-y-1">

@@ -1,15 +1,22 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
-import Hero from './pages/Hero'
-import Dashboard from './pages/Dashboard'
-import PaymentSimulator from './pages/PaymentSimulator'
-import AuditHistory from './pages/AuditHistory'
-import SOCConsole from './pages/SOCConsole'
-import ArchitectureDiagram from './pages/ArchitectureDiagram'
+
+// Each page loads on first visit, so opening the dashboard no longer downloads
+// three.js (Hero) or the SOC console up front.
+const Hero = lazy(() => import('./pages/Hero'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const PaymentSimulator = lazy(() => import('./pages/PaymentSimulator'))
+const AuditHistory = lazy(() => import('./pages/AuditHistory'))
+const SOCConsole = lazy(() => import('./pages/SOCConsole'))
+const ArchitectureDiagram = lazy(() => import('./pages/ArchitectureDiagram'))
+
+const PageFallback = () => <div className="min-h-screen bg-slate-950" aria-busy="true" />
 
 function App() {
   return (
     <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         {/* Full-screen standalone pages — no nav chrome */}
         <Route path="/hero" element={<Hero />} />
@@ -27,6 +34,7 @@ function App() {
           </Layout>
         } />
       </Routes>
+      </Suspense>
     </Router>
   )
 }
