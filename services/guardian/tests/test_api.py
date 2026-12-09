@@ -88,3 +88,16 @@ def test_health_handles_unset_keys(client, monkeypatch):
     body = client.get("/health").json()
     assert body["vapi_configured"] is False
     assert body["trugen_configured"] is False
+
+
+def test_voice_ask_rejects_oversized_question(client):
+    assert client.post("/voice/ask", json={"question": "x" * 1001}).status_code == 422
+    assert client.post("/voice/ask", json={"question": "why?"}).status_code == 200
+
+
+def test_transcribe_rejects_oversized_declared_length(client, monkeypatch):
+    from guardian.main import deepgram
+
+    monkeypatch.setattr(deepgram, "is_configured", lambda: True)
+    res = client.post("/voice/transcribe", content=b"x", headers={"content-length": str(26 * 1024 * 1024)})
+    assert res.status_code == 413

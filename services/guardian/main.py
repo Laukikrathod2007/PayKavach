@@ -7,7 +7,7 @@ Run with:
     uvicorn guardian.main:app --reload --port 8000
 """
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -219,10 +219,14 @@ async def voice_token():
 
 
 @app.post("/voice/transcribe", response_model=IncidentAnalysis)
-async def voice_transcribe(request: Request, user_name: str = "User"):
+async def voice_transcribe(request: Request, user_name: str = Query("User", max_length=100)):
     """Upload a recorded scam call (raw audio body) → Deepgram transcript → scam classification."""
     if not deepgram.is_configured():
         raise HTTPException(status_code=503, detail="Deepgram is not configured")
+    # Reject oversized uploads from the declared length before buffering the body.
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Audio larger than 25 MB")
     audio = await request.body()
     if not audio:
         raise HTTPException(status_code=400, detail="Empty audio body")
@@ -240,8 +244,8 @@ async def voice_transcribe(request: Request, user_name: str = "User"):
 
 
 class VoiceQuestion(BaseModel):
-    question: str
-    transaction_id: Optional[str] = None
+    question: str = Field(..., min_length=1, max_length=1000)
+    transaction_id: Optional[str] = Field(None, max_length=128)
 
 
 @app.post("/voice/ask")
