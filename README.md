@@ -663,6 +663,23 @@ curl -X POST http://localhost:8001/aria/call -H "Content-Type: application/json"
   -d '{"transaction_id":"txn_002","phone_number":"+91XXXXXXXXXX"}'
 ```
 
+### 6. Run the Tests
+
+```bash
+pip install pytest
+
+# Engine: 50+ tests, run against a throwaway SQLite file (your ecosystem.db is untouched)
+cd services/engine/backend && python -m pytest -q
+
+# Guardian: agents, orchestrator, API validation, session store, lookup cache (fully offline)
+cd services/guardian && python -m pytest -q
+
+# Dashboard lint and production build
+cd apps/dashboard && npm run lint && npm run build
+```
+
+The same three checks run in GitHub Actions on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
 ---
 
 ## Status Matrix
