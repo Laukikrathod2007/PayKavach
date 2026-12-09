@@ -42,7 +42,7 @@ class VapiService:
 
         payload = {
             "phoneNumberId": phone_number_id,
-            "assistantId": "eeec707c-8499-4b0b-b81e-e9e3d08742e8",
+            "assistantId": settings.vapi_assistant_id,
             "customer": {
                 "number": phone,
                 "name": dossier.user_name
