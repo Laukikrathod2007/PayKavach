@@ -192,3 +192,31 @@ def test_login_failure_does_not_reveal_credentials(client):
     res = client.post('/api/ecosystem/auth/login', json={'username': 'android1', 'password': 'nope'})
     assert res.status_code == 401
     assert '1234' not in res.text and 'soc123' not in res.text
+
+def test_cors_rejects_unlisted_origin(client):
+    res = client.options(
+        '/healthz', headers={'Origin': 'http://evil.example', 'Access-Control-Request-Method': 'GET'}
+    )
+    assert 'access-control-allow-origin' not in res.headers
+
+
+def test_cors_allows_local_dev_origin(client):
+    res = client.options(
+        '/healthz', headers={'Origin': 'http://localhost:5173', 'Access-Control-Request-Method': 'GET'}
+    )
+    assert res.headers.get('access-control-allow-origin') == 'http://localhost:5173'
+
+
+def test_admin_endpoints_open_when_no_token_configured(client, monkeypatch):
+    monkeypatch.delenv('PAYKAVACH_ADMIN_TOKEN', raising=False)
+    assert client.post('/api/ecosystem/system/reset').status_code == 200
+
+
+def test_admin_endpoints_require_token_when_configured(client, monkeypatch):
+    monkeypatch.setenv('PAYKAVACH_ADMIN_TOKEN', 's3cret')
+    body = {'target_ref': 'someone@oksbi'}
+    for path in ('/api/ecosystem/reset-and-seed', '/api/ecosystem/system/reset'):
+        assert client.post(path).status_code == 401
+    assert client.post('/api/ecosystem/npci/kill-switch', json=body).status_code == 401
+    assert client.post('/api/ecosystem/kill-switch', json=body, headers={'X-Admin-Token': 'wrong'}).status_code == 401
+    assert client.post('/api/ecosystem/system/reset', headers={'X-Admin-Token': 's3cret'}).status_code == 200
