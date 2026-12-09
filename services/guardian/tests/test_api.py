@@ -65,3 +65,16 @@ def test_internal_errors_do_not_leak_details(client, monkeypatch):
     res = client.post('/analyze', json=payload(transaction_id='err-1'))
     assert res.status_code == 500
     assert 'secret-db-password' not in res.text
+
+
+@pytest.mark.parametrize("phone", ["12345", "+0123456789", "1900-PREMIUM", "+91 98200 11223"])
+def test_call_rejects_non_e164_phone(client, phone):
+    client.post("/analyze", json=payload(transaction_id="call-1"))
+    assert client.post("/aria/call", json={"transaction_id": "call-1", "phone_number": phone}).status_code == 422
+
+
+def test_call_accepts_e164_phone(client):
+    client.post("/analyze", json=payload(transaction_id="call-2"))
+    res = client.post("/aria/call", json={"transaction_id": "call-2", "phone_number": "+919820011223"})
+    assert res.status_code == 200
+    assert res.json()["phone_number"] == "+919820011223"

@@ -31,6 +31,10 @@ class TechnicalLiteracy(str, Enum):
     MEDIUM = "MEDIUM"   # Standard consumer language
     HIGH = "HIGH"       # Direct, technical alerts, fraud taxonomy acceptable
 
+# E.164: '+', country code, up to 15 digits. Stops the call endpoint being used to dial
+# arbitrary strings (or premium-rate short codes) through the Vapi account.
+E164_PATTERN = r"^\+[1-9]\d{7,14}$"
+
 class UserProfile(BaseModel):
     user_id: str = "usr_default"
     persona_type: PersonaType = PersonaType.GENERAL
@@ -43,7 +47,7 @@ class UserProfile(BaseModel):
 class PaymentRequest(BaseModel):
     transaction_id: str = Field(..., min_length=1, max_length=128, description="Unique transaction ID")
     user_id: Optional[str] = Field("usr_default", description="ID of sender")
-    user_phone: Optional[str] = Field(None, description="Sender contact phone for emergency call")
+    user_phone: Optional[str] = Field(None, pattern=E164_PATTERN, description="Sender contact phone for emergency call (E.164)")
     user_name: Optional[str] = Field("User", description="Name of sender")
     user_profile: Optional[UserProfile] = Field(default_factory=UserProfile, description="Dynamic user profile baseline")
     amount: float = Field(..., gt=0, allow_inf_nan=False, description="Transaction amount (must be positive)")
@@ -92,8 +96,8 @@ class TruGenSessionResponse(BaseModel):
     context_injected: bool
 
 class EmergencyCallRequest(BaseModel):
-    transaction_id: str
-    phone_number: Optional[str] = None
+    transaction_id: str = Field(..., min_length=1, max_length=128)
+    phone_number: Optional[str] = Field(None, pattern=E164_PATTERN)
 
 class EmergencyCallResponse(BaseModel):
     call_id: str
