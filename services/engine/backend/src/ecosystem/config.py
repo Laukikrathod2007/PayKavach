@@ -6,6 +6,7 @@ used for money -- rupee amounts only exist at the API/UI boundary, where
 """
 from __future__ import annotations
 
+import hmac
 import os
 from pathlib import Path
 
@@ -24,6 +25,19 @@ if _ENV_FILE.exists():
 
 DEFAULT_SQLITE = f"sqlite:///{_PROJECT_ROOT / 'ecosystem.db'}"
 DATABASE_URL = os.environ.get("DATABASE_URL", DEFAULT_SQLITE)
+
+# --- Demo credentials ------------------------------------------------------
+# The simulator has no real identity provider. These defaults match the demo UI's
+# auto-fill; override them in the environment for anything reachable by others.
+DEMO_PIN = os.environ.get("PAYKAVACH_DEMO_PIN", "1234")
+DEMO_CITIZEN_PASSWORD = os.environ.get("PAYKAVACH_DEMO_CITIZEN_PASSWORD", "1234")
+DEMO_ANALYST_PASSWORD = os.environ.get("PAYKAVACH_DEMO_ANALYST_PASSWORD", "soc123")
+
+
+def secrets_match(supplied: str, expected: str) -> bool:
+    """Constant-time string comparison."""
+    return hmac.compare_digest(supplied.encode("utf-8"), expected.encode("utf-8"))
+
 
 # --- Risk bands (ALLOW / STEP_UP / COACH / FREEZE spectrum) ----------------
 ALLOW_MAX = 0.30

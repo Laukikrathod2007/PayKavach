@@ -161,3 +161,34 @@ def test_api_stream_events_emits_real_decision_on_scenario_run(client):
     latest = freeze_events[-1]
     assert latest["source"] == "DETERMINISTIC_ENGINE"
     assert any(s["triggered"] for s in latest["signals"])
+
+def test_qr_parse_rejects_malformed_amount(client):
+    for bad in ("abc", "nan", "inf", "-5"):
+        res = client.post("/api/ecosystem/qr/parse", json={"raw_uri": f"upi://pay?pa=a@oksbi&pn=A&am={bad}"})
+        assert res.status_code == 422, bad
+        assert res.json()["detail"] == "INVALID_QR_AMOUNT"
+
+
+def test_qr_parse_valid_amount(client):
+    res = client.post("/api/ecosystem/qr/parse", json={"raw_uri": "upi://pay?pa=a@oksbi&pn=A&am=250.50"})
+    assert res.status_code == 200
+    assert res.json()["amount_rupees"] == 250.5
+
+
+def test_money_endpoints_reject_negative_amounts(client):
+    assert client.post('/api/ecosystem/upi/pay', json={'trace_id': 't', 'txn_id': 'x', 'amount_rupees': -5}).status_code == 422
+    assert client.post('/api/ecosystem/cards/checkout', json={'amount_rupees': -1}).status_code == 422
+    nb = {'beneficiary_account_id': 'acc_x', 'amount_rupees': -1}
+    assert client.post('/api/ecosystem/netbanking/transfer', json=nb).status_code == 422
+
+
+def test_wrong_pin_is_rejected(client):
+    res = client.post('/api/ecosystem/upi/check-balance', json={'account_id': 'acc_aarav_sbi', 'pin': '0000'})
+    assert res.status_code == 403
+    assert res.json()['detail'] == 'INCORRECT_UPI_PIN'
+
+
+def test_login_failure_does_not_reveal_credentials(client):
+    res = client.post('/api/ecosystem/auth/login', json={'username': 'android1', 'password': 'nope'})
+    assert res.status_code == 401
+    assert '1234' not in res.text and 'soc123' not in res.text

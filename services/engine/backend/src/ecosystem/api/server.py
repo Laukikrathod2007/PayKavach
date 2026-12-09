@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import math
 import uuid
 from typing import Any, Optional
 
@@ -15,7 +16,15 @@ from sqlalchemy.orm import Session
 from ecosystem import events
 from ecosystem.banks import cbs, netbanking
 from ecosystem.cards.acs import handle_card_checkout
-from ecosystem.config import format_inr, to_paise, to_rupees
+from ecosystem.config import (
+    DEMO_ANALYST_PASSWORD,
+    DEMO_CITIZEN_PASSWORD,
+    DEMO_PIN,
+    format_inr,
+    secrets_match,
+    to_paise,
+    to_rupees,
+)
 from ecosystem.db import SessionLocal
 from ecosystem.models import (
     Account,
@@ -46,6 +55,13 @@ def get_db():
         session.close()
 
 
+def _paise_or_422(amount_rupees: float) -> int:
+    """Convert a client-supplied rupee amount, rejecting negative and non-finite values."""
+    if not math.isfinite(amount_rupees) or amount_rupees < 0:
+        raise HTTPException(status_code=422, detail="INVALID_AMOUNT")
+    return to_paise(amount_rupees)
+
+
 # --- Models for requests ---------------------------------------------------
 
 
@@ -64,7 +80,7 @@ class PayRequest(BaseModel):
     txn_id: str
     amount_rupees: float
     user_acknowledged: bool = False
-    pin: str = "1234"
+    pin: str = DEMO_PIN
 
 
 class CardCheckoutRequest(BaseModel):
@@ -98,7 +114,7 @@ class LoginRequest(BaseModel):
 
 class CheckBalanceRequest(BaseModel):
     account_id: str = "acc_aarav_sbi"
-    pin: str = "1234"
+    pin: str = DEMO_PIN
 
 
 class KillSwitchRequest(BaseModel):
@@ -116,7 +132,7 @@ class QrParseRequest(BaseModel):
 
 @router.post("/auth/login")
 def login(req: LoginRequest, session: Session = Depends(get_db)):
-    if req.username == "android1" and req.password == "1234":
+    if req.username == "android1" and secrets_match(req.password, DEMO_CITIZEN_PASSWORD):
         acc = session.get(Account, "acc_aarav_sbi")
         cust = session.get(Customer, "cust_aarav")
         return {
@@ -136,7 +152,7 @@ def login(req: LoginRequest, session: Session = Depends(get_db)):
                 "vpa": "aarav@oksbi",
             },
         }
-    if req.username == "analyst" and req.password == "soc123":
+    if req.username == "analyst" and secrets_match(req.password, DEMO_ANALYST_PASSWORD):
         return {
             "success": True,
             "token": "sess_analyst_verified_jwt",
@@ -156,13 +172,13 @@ def login(req: LoginRequest, session: Session = Depends(get_db)):
         }
     raise HTTPException(
         status_code=401,
-        detail="Invalid credentials. Use android1 / 1234 (citizen) or analyst / soc123 (SOC).",
+        detail="INVALID_CREDENTIALS",
     )
 
 
 @router.post("/upi/check-balance")
 def check_balance_api(req: CheckBalanceRequest, session: Session = Depends(get_db)):
-    if req.pin != "1234":
+    if not secrets_match(req.pin, DEMO_PIN):
         raise HTTPException(status_code=403, detail="INCORRECT_UPI_PIN")
     acc = session.get(Account, req.account_id)
     if not acc:
@@ -245,8 +261,8 @@ def upi_val_add(req: ValAddRequest, session: Session = Depends(get_db)):
 
 @router.post("/upi/pay")
 def upi_pay(req: PayRequest, session: Session = Depends(get_db)):
-    amount_paise = to_paise(req.amount_rupees)
-    pin_ok = req.pin == "1234"
+    amount_paise = _paise_or_422(req.amount_rupees)
+    pin_ok = secrets_match(req.pin, DEMO_PIN)
     res = switch.handle_req_pay(
         session,
         trace_id=req.trace_id,
@@ -262,7 +278,7 @@ def upi_pay(req: PayRequest, session: Session = Depends(get_db)):
 @router.post("/cards/checkout")
 def card_checkout(req: CardCheckoutRequest, session: Session = Depends(get_db)):
     tid = req.trace_id or f"trc_{uuid.uuid4().hex[:8]}"
-    amount_paise = to_paise(req.amount_rupees)
+    amount_paise = _paise_or_422(req.amount_rupees)
     res = handle_card_checkout(
         session,
         trace_id=tid,
@@ -278,7 +294,7 @@ def card_checkout(req: CardCheckoutRequest, session: Session = Depends(get_db)):
 @router.post("/netbanking/transfer")
 def netbanking_transfer(req: NetBankingTransferRequest, session: Session = Depends(get_db)):
     tid = req.trace_id or f"trc_{uuid.uuid4().hex[:8]}"
-    amount_paise = to_paise(req.amount_rupees)
+    amount_paise = _paise_or_422(req.amount_rupees)
     res = netbanking.transfer_funds(
         session,
         trace_id=tid,
@@ -617,11 +633,20 @@ def parse_qr_endpoint(req: QrParseRequest):
     note = params.get("tn", [""])[0]
     mc = params.get("mc", ["0000"])[0]
 
+    amount_rupees = None
+    if amount_str:
+        try:
+            amount_rupees = float(amount_str)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="INVALID_QR_AMOUNT")
+        if not math.isfinite(amount_rupees) or amount_rupees < 0:
+            raise HTTPException(status_code=422, detail="INVALID_QR_AMOUNT")
+
     return {
         "raw_uri": uri,
         "payee_vpa": payee_vpa,
         "payee_name": urllib.parse.unquote_plus(payee_name),
-        "amount_rupees": float(amount_str) if amount_str else None,
+        "amount_rupees": amount_rupees,
         "note": urllib.parse.unquote_plus(note),
         "mc": mc,
         "signal": signal.model_dump() if signal else None,
@@ -714,7 +739,7 @@ def transactions_initiate_compat(req: InitiateTxnRequest, session: Session = Dep
 class ExecuteTxnRequest(BaseModel):
     txn_id: str
     trace_id: str
-    pin: str = "1234"
+    pin: str = DEMO_PIN
     amount: Optional[float] = None
     user_acknowledged: bool = False
 
