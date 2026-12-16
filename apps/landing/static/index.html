@@ -260,25 +260,60 @@
 
 <!-- PayKavach Page Load Splash Animation -->
 <script>
-(function() {
-  // Inject splash DOM before body renders
-  document.addEventListener('DOMContentLoaded', function() {
-    var splash = document.createElement('div');
-    splash.id = 'pk-splash';
-    splash.innerHTML = `
-      <div id="pk-splash-orbit"></div>
-      <img id="pk-splash-logo" src="/images/paykavach-icon.png" alt="PayKavach" />
-      <div id="pk-splash-wordmark">
-        <span>PayKavach</span>
-        <span>Autonomous AI Payment Defense</span>
-      </div>
-      <div id="pk-splash-bar"><div id="pk-splash-bar-fill"></div></div>
-      <div id="pk-splash-dots"><span></span><span></span><span></span></div>
-    `;
-    document.body.insertBefore(splash, document.body.firstChild);
-    // Dismiss after 2.2s
-    setTimeout(function() { splash.classList.add('hidden'); }, 2200);
-    setTimeout(function() { splash.remove(); }, 2900);
+(function () {
+  var wrap = document.createElement('div');
+  wrap.id = 'pk-intro-wrap';
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;overflow:hidden;cursor:pointer';
+
+  var v = document.createElement('video');
+  v.id = 'pk-intro-video';
+  v.setAttribute('playsinline','');
+  v.setAttribute('muted','');
+  v.autoplay = true;
+  v.playsInline = true;
+  v.muted = true;
+  /* 
+     864x496 source → 1.74:1 aspect ratio.
+     We want it to fill the viewport and clip edges (like background-size:cover).
+     Use absolute positioning: set both width and height to 100% 
+     but let the browser pick the larger dimension.
+  */
+  v.style.cssText = [
+    'position:absolute',
+    'top:50%',
+    'left:50%',
+    'min-width:100%',
+    'min-height:100%',
+    'width:auto',
+    'height:auto',
+    'transform:translate(-50%,-50%) scale(1.08)',
+    'transform-origin:center center',
+    'object-fit:fill',
+    'display:block',
+  ].join(';');
+
+  var src = document.createElement('source');
+  src.src = '/videos/intro/intro.mp4';
+  src.type = 'video/mp4';
+  v.appendChild(src);
+
+  function dismiss() {
+    wrap.style.transition = 'opacity 0.5s ease';
+    wrap.style.opacity = '0';
+    setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 520);
+  }
+
+  v.addEventListener('ended', dismiss);
+  wrap.addEventListener('click', dismiss);
+  v.addEventListener('error', dismiss);
+  v.addEventListener('canplay', function () {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { dismiss(); });
+  }, { once: true });
+
+  wrap.appendChild(v);
+  document.addEventListener('DOMContentLoaded', function () {
+    document.body.appendChild(wrap);
   });
 })();
 </script>
