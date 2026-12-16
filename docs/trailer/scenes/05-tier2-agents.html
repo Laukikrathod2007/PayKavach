@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../ui.css">
+<style>
+  .stage {
+    padding: 7vmin 10vmin; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; gap: 4vmin;
+    background: radial-gradient(circle at 50% 10%, rgba(154,123,255,0.16), transparent 55%), var(--bg);
+  }
+  .tier-badge {
+    align-self: flex-start; font-family: var(--mono); font-size: var(--fs-label);
+    color: #0b0f19; background: var(--accent-2); padding: 0.8vmin 2vmin; border-radius: 999px; font-weight: 700;
+  }
+  h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.08; }
+  .agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vmin; }
+  .agent-card {
+    background: var(--bg-2); border: 1px solid #2b3245; border-radius: 2vmin; padding: 3.2vmin;
+    display: flex; flex-direction: column; gap: 1.6vmin;
+  }
+  .agent-tag { font-family: var(--mono); font-size: var(--fs-label); color: #c4b5fd; }
+  .agent-card h3 { font-size: var(--fs-sub); font-weight: 700; }
+  .agent-card p { font-size: var(--fs-label); color: var(--muted); line-height: 1.45; }
+  .agent-stat {
+    margin-top: auto; padding-top: 1.6vmin; border-top: 1px solid #23293a;
+    font-family: var(--mono); font-size: var(--fs-label); color: #f8fafc;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <span class="tier-badge m" style="--in:pop; --t:0.1s;" data-sfx="pop" data-sfx-intent="badge">TIER 2 · LANGGRAPH WARM-PATH</span>
+  <h2 class="m" style="--in:rise; --t:0.3s;">
+    Three specialist AI agents reach <span style="color:#c4b5fd">consensus in parallel.</span>
+  </h2>
+  <div class="agents">
+    <div class="agent-card m" style="--in:rise; --t:calc(-1 * var(--dur-in));" data-sfx="pop" data-sfx-intent="appearance">
+      <div class="agent-tag">AGENT 01 · NLP</div>
+      <h3>Intent Agent</h3>
+      <p>Scans payment notes and context for coercion, fear, and fake authority cues.</p>
+      <div class="agent-stat">30+ Coercion Patterns</div>
+    </div>
+    <div class="agent-card m" style="--in:rise; --t:1.0s;" data-sfx="pop" data-sfx-intent="appearance">
+      <div class="agent-tag">AGENT 02 · TELEMETRY</div>
+      <h3>Transaction Agent</h3>
+      <p>Detects Z-score spikes, drip structuring, and suspicious round-number transfers.</p>
+      <div class="agent-stat">Behavioral Anomaly Score</div>
+    </div>
+    <div class="agent-card m" style="--in:rise; --t:1.6s;" data-sfx="pop" data-sfx-intent="appearance">
+      <div class="agent-tag">AGENT 03 · GRAPH</div>
+      <h3>Recipient Agent</h3>
+      <p>Queries mule-account syndicates and the 1930 cybercrime scam registry.</p>
+      <div class="agent-stat">1930 Registry Forensics</div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>

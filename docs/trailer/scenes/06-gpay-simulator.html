@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../ui.css">
+<style>
+  .stage {
+    padding: 7vmin 10vmin; box-sizing: border-box;
+    display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 4.5vmin; align-items: center;
+    background: radial-gradient(circle at 75% 50%, rgba(56,189,248,0.12), transparent 55%), var(--bg);
+  }
+  .kicker { font-family: var(--mono); font-size: var(--fs-label); color: #38bdf8; }
+  h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.08; margin: 2vmin 0; }
+  .flow-step {
+    background: var(--bg-2); border: 1px solid #262c3d; border-radius: 1.6vmin;
+    padding: 1.8vmin 2.2vmin; margin-top: 1.8vmin;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: var(--fs-label);
+  }
+  .badge-pass { font-family: var(--mono); color: #4ade80; font-weight: 700; }
+  .badge-block { font-family: var(--mono); color: #fca5a5; font-weight: 700; }
+  .ui-frame {
+    border-radius: 2vmin; overflow: hidden; border: 1px solid #2b3448;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+  }
+  .ui-frame img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div>
+    <div class="kicker m" style="--in:rise; --t:0.1s;">LIVE SIMULATOR · /MAIN/</div>
+    <h2 class="m" style="--in:rise; --t:0.3s;">
+      Cognitive Dwell Gate breaks the <span style="color:var(--accent-ink)">scammer's urgency.</span>
+    </h2>
+    <div class="flow-step m" style="--in:rise; --t:1.2s;" data-sfx="pop" data-sfx-intent="appearance">
+      <span>Trusted Merchant</span>
+      <span class="badge-pass">ALLOW · 12ms</span>
+    </div>
+    <div class="flow-step m" style="--in:rise; --t:2.6s; border-color: rgba(239,68,68,0.5);" data-sfx="slam" data-sfx-intent="stamp">
+      <span>Coerced Mule / Customs</span>
+      <span class="badge-block">PAUSE → BLOCK</span>
+    </div>
+  </div>
+  <div class="ui-frame m" style="--in:zoom; --t:calc(-1 * var(--dur-in));">
+    <img src="../assets/ui/gpay-simulator.png" alt="PayKavach GPay Simulator and SOC View">
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>
