@@ -1,0 +1,40 @@
+Every day, millions of real-time payments settle in seconds.
+That speed is a gift, until a scammer is on the phone.
+
+Imagine a retired teacher on a call with someone claiming to be from her bank.
+They tell her to move her savings to a safe account, right now.
+She opens her payment app and taps pay.
+The amount looks normal.
+The account is valid.
+Every traditional rule engine lets that money walk right out the door.
+
+Meet PayKavach.
+The autonomous anti-scam intelligence layer for real-time payment networks.
+PayKavach sits between the payment app and the national switch, analyzing every transfer before a single rupee moves.
+
+It intercepts at two precise moments.
+First, at recipient lookup, before you type an amount.
+Second, at payment confirmation, right before your {MPIN|M pin}.
+Across {UPI|U P I}, FedNow, and core banking, clean payments pass with zero checkout friction.
+
+Under the hood, a three-tier pipeline runs in real time.
+Tier one is the hot path.
+A LightGBM model evaluates one hundred fourteen vectorized features in under fifteen milliseconds, clearing ninety-nine point five percent of clean payments instantly.
+
+When a payment looks suspicious, Tier two wakes up.
+LangGraph orchestrates three specialist {AI|A I} agents in parallel.
+The Intent Agent scans for thirty plus coercion patterns.
+The Transaction Agent checks Z-scores and drip structuring.
+And the Recipient Agent queries mule forensics and the nineteen-thirty scam registry.
+
+Watch it live in the PayKavach simulator.
+Routine merchant payments clear in milliseconds.
+When a coerced transfer hits a flagged mule or urgent customs note, PayKavach triggers the Cognitive Dwell Gate, breaking the scammer's urgency before blocking the transfer.
+
+For high-risk sessions, Tier three activates Voice Guardian, powered by Deepgram, to classify digital arrest, {KYC|K Y C} block, and task scams.
+Video Avatar Aria via TruGen {AI|A I}, and Vapi {AI|A I} emergency calls, step in to protect the user.
+
+Security teams see everything in the {3D|three D} Neural Universe and the {SOC|S O C} Analyst Console, while every verdict is sealed into a {SHA-256|S H A two hundred fifty-six} hash-chained audit trail.
+
+PayKavach.
+Intercept. Before It Reaches.

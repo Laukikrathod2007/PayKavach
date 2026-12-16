@@ -1,0 +1,27 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "output": "out/paykavach-trailer.mp4",
+  "sound": {
+    "palette": "glass",
+    "key": "D minor",
+    "space": "room"
+  },
+  "voiceover": {
+    "file": "assets/voiceover.wav",
+    "script": "assets/voiceover.txt"
+  },
+  "scenes": [
+    { "file": "scenes/01-hook.html", "duration": 10, "energy": [[0, 0.45], [2, 0.85]] },
+    { "file": "scenes/02-problem.html", "duration": 17, "energy": [[0, 0.5], [4, 0.9]], "in": "whoosh" },
+    { "file": "scenes/03-core-idea.html", "duration": 26, "energy": [[0, 0.5], [3, 0.85]], "in": "whoosh" },
+    { "file": "scenes/04-tier1-ml.html", "duration": 18, "energy": [[0, 0.6], [2, 0.9]], "in": "whoosh" },
+    { "file": "scenes/05-tier2-agents.html", "duration": 24, "energy": [[0, 0.55], [3, 0.9]], "in": "whoosh" },
+    { "file": "scenes/06-gpay-simulator.html", "duration": 24, "energy": [[0, 0.6], [4, 0.95]], "in": "whoosh" },
+    { "file": "scenes/07-voice-aria.html", "duration": 24, "energy": [[0, 0.6], [3, 0.9]], "in": "whoosh" },
+    { "file": "scenes/08-universe-soc.html", "duration": 18, "energy": [[0, 0.6], [2, 0.9]], "in": "whoosh" },
+    { "file": "scenes/09-audit.html", "duration": 13, "energy": [[0, 0.55], [2, 0.85]], "in": "whoosh" },
+    { "file": "scenes/10-endcard.html", "duration": 10, "energy": [[0, 0.7], [1, 1.0], [8, 0.3]], "in": "whoosh" }
+  ]
+}
