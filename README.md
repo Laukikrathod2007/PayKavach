@@ -587,7 +587,21 @@ git clone https://github.com/Laukikrathod2007/PayKavach.git
 cd PayKavach
 ```
 
-### 2. Run the Frontend
+### 2. Unified One-Command Local Run (All Apps on Port 8000)
+
+```powershell
+# Windows PowerShell
+.\scripts\run-local.ps1
+```
+
+```bash
+# macOS / Linux
+./scripts/run-local.sh
+```
+
+Serves `/` (3D landing), `/main/` (GPay + SOC), `/dashboard/`, `/universe/`, `/about/`, `/guardian/docs`, and `/docs` from `http://127.0.0.1:8000/`.
+
+### 3. Run the Frontend (Dev Mode)
 
 ```bash
 cd apps/dashboard
