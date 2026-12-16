@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../ui.css">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --bg-2: #ffffff;
+    --fg: #0b0f19;
+    --muted: #475569;
+    --accent: #ff5a36;
+    --accent-2: #9a7bff;
+    --accent-ink: #c83214;
+  }
+  .stage {
+    padding: 7vmin 10vmin; box-sizing: border-box;
+    display: grid; grid-template-columns: 1.02fr 0.98fr; align-items: center; gap: 5vmin;
+    background: radial-gradient(circle at 80% 30%, rgba(154,123,255,0.12), transparent 55%),
+                radial-gradient(circle at 20% 80%, rgba(255,90,54,0.10), transparent 50%),
+                var(--bg);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 1.2vmin;
+    padding: 1vmin 2.2vmin; border-radius: 999px;
+    background: #fff; border: 1px solid #e2e8f0;
+    font-family: var(--mono); font-size: var(--fs-label); color: var(--fg);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+  }
+  .dot { width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: var(--accent); }
+  h1 {
+    font-size: calc(var(--u) * 8.0);
+    line-height: 1.04; font-weight: 800; letter-spacing: -0.03em;
+    margin: 2.6vmin 0 2.2vmin;
+  }
+  .grad {
+    background: linear-gradient(120deg, #c83214 0%, #c2410c 45%, #6d28d9 100%);
+    -webkit-background-clip: text; color: transparent;
+  }
+  .sub {
+    font-size: var(--fs-body); line-height: 1.45; color: var(--muted); max-width: 42ch;
+  }
+  .browser-card {
+    background: #fff; border-radius: 2vmin; overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 28px 60px rgba(15,23,42,0.14);
+  }
+  .browser-bar {
+    height: 4.8vmin; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;
+    display: flex; align-items: center; gap: 1vmin; padding: 0 2vmin;
+  }
+  .b-dot { width: 1.2vmin; height: 1.2vmin; border-radius: 50%; background: #cbd5e1; }
+  .b-url {
+    margin-left: 1.5vmin; font-family: var(--mono); font-size: var(--fs-label);
+    color: #334155; background: #fff; padding: 0.3vmin 1.6vmin; border-radius: 0.8vmin;
+  }
+  .browser-card img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div>
+    <div class="pill m" style="--in:rise; --t:calc(-1 * var(--dur-in));">
+      <span class="dot"></span>
+      <span>PAYKAVACH · REAL-TIME SCAM INTERCEPTION</span>
+    </div>
+    <h1 class="m" style="--in:rise; --t:calc(-1 * var(--dur-in));">
+      Real-time payments settle in <span class="grad">seconds.</span>
+    </h1>
+    <p class="sub m" style="--in:rise; --t:0.6s;" data-sfx="whoosh" data-sfx-intent="transition">
+      That speed is a gift — until a scammer is on the phone coaching the victim to tap Pay.
+    </p>
+  </div>
+  <div class="browser-card m" style="--in:zoom; --t:calc(-1 * var(--dur-in));">
+    <div class="browser-bar">
+      <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
+      <span class="b-url">paykavach.local/</span>
+    </div>
+    <img src="../assets/ui/landing-hero.png" alt="PayKavach Landing Page">
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>
