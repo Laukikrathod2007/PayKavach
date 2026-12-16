@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../ui.css">
+<style>
+  .stage {
+    padding: 7vmin 10vmin; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; gap: 3vmin;
+    background: radial-gradient(circle at 30% 40%, rgba(154,123,255,0.14), transparent 55%), var(--bg);
+  }
+  .head-row { display: flex; justify-content: space-between; align-items: baseline; }
+  h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.08; }
+  .kicker { font-family: var(--mono); font-size: var(--fs-label); color: #c4b5fd; }
+  .dual { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5vmin; }
+  .panel {
+    background: var(--bg-2); border: 1px solid #2b3245; border-radius: 2vmin; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .panel img { width: 100%; display: block; }
+  .panel-cap {
+    padding: 1.6vmin 2.2vmin; font-family: var(--mono); font-size: var(--fs-label);
+    color: var(--fg); border-top: 1px solid #252c3d;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="head-row m" style="--in:rise; --t:0.1s;">
+    <h2>Full <span style="color:#c4b5fd">SOC Observability</span></h2>
+    <span class="kicker">/UNIVERSE/ &amp; /DASHBOARD/</span>
+  </div>
+  <div class="dual">
+    <div class="panel m" style="--in:left; --t:calc(-1 * var(--dur-in));">
+      <img src="../assets/ui/universe-3d.png" alt="3D Neural Particle Universe">
+      <div class="panel-cap">3D Neural Universe · Mule Graph</div>
+    </div>
+    <div class="panel m" style="--in:right; --t:0.7s;" data-sfx="pop" data-sfx-intent="appearance">
+      <img src="../assets/ui/dashboard-soc.png" alt="SOC Analyst Console">
+      <div class="panel-cap">SOC Console · Live Threat Feed</div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>
