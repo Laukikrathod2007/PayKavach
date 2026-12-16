@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/plus-jakarta-sans.css">
+<link rel="stylesheet" href="../fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../ui.css">
+<style>
+  :root {
+    --bg: #f5f6f8; --bg-2: #ffffff; --fg: #0b0f19; --muted: #475569;
+    --accent: #ff5a36; --accent-2: #7c3aed; --accent-ink: #b91c1c;
+  }
+  .stage {
+    padding: 8vmin 10vmin; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; gap: 2.8vmin;
+    background: var(--bg);
+  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; }
+  .brand-lockup { display: flex; align-items: center; gap: 2vmin; }
+  .brand-lockup img { height: 5.5vmin; }
+  h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.08; max-width: 24ch; }
+  .arch {
+    display: grid; grid-template-columns: 1fr auto 1.25fr auto 1fr; align-items: center; gap: 2vmin;
+  }
+  .node {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 2vmin; padding: 3vmin;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.07);
+  }
+  .node-shield {
+    background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+    color: #fff; border: 2px solid var(--accent);
+    box-shadow: 0 20px 50px rgba(255,90,54,0.22);
+  }
+  .node-tag { font-family: var(--mono); font-size: var(--fs-label); color: var(--accent-ink); margin-bottom: 1vmin; font-weight: 600; }
+  .node-shield .node-tag { color: #ff8a6d; }
+  .node h3 { font-size: var(--fs-sub); font-weight: 700; margin-bottom: 1vmin; }
+  .node p { font-size: var(--fs-label); color: var(--muted); line-height: 1.4; }
+  .node-shield p { color: #cbd5e1; }
+  .arrow { font-size: 4.5vmin; color: var(--accent-ink); font-weight: 800; }
+  .moments { display: flex; gap: 2.5vmin; }
+  .moment-chip {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 1.4vmin;
+    padding: 1.6vmin 2.6vmin; font-family: var(--mono); font-size: var(--fs-label);
+    display: flex; align-items: center; gap: 1.4vmin;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-row m" style="--in:rise; --t:0.1s;">
+    <div class="brand-lockup">
+      <img src="../assets/paykavach-icon.png" alt="PayKavach">
+      <span style="font-family:var(--mono); font-size:var(--fs-label); font-weight:600;">THE INTERCEPTION LAYER</span>
+    </div>
+    <span style="font-family:var(--mono); font-size:var(--fs-label); color:var(--accent-ink); font-weight:600;">UPI · FEDNOW · CORE BANKING</span>
+  </div>
+  <h2 class="m" style="--in:rise; --t:0.3s;">
+    Between the payment app and the switch — <span style="color:var(--accent-ink)">before money moves.</span>
+  </h2>
+  <div class="arch">
+    <div class="node m" style="--in:left; --t:calc(-1 * var(--dur-in));" data-sfx="pop" data-sfx-intent="appearance">
+      <div class="node-tag">01 · CLIENT</div>
+      <h3>UPI Payment App</h3>
+      <p>GPay, PhonePe, or banking app</p>
+    </div>
+    <div class="arrow m" style="--in:fade; --t:0.6s;">→</div>
+    <div class="node node-shield m" style="--in:zoom; --t:0.9s;" data-sfx="whoosh" data-sfx-intent="transition">
+      <div class="node-tag">PAYKAVACH CORE</div>
+      <h3>AI Defense Shield</h3>
+      <p>114 signals + multi-agent consensus with zero checkout friction</p>
+    </div>
+    <div class="arrow m" style="--in:fade; --t:1.4s;">→</div>
+    <div class="node m" style="--in:right; --t:1.6s;" data-sfx="pop" data-sfx-intent="appearance">
+      <div class="node-tag">02 · RAILS</div>
+      <h3>NPCI / Bank Switch</h3>
+      <p>Settlement only after clearance</p>
+    </div>
+  </div>
+  <div class="moments m" style="--in:rise; --t:2.4s;">
+    <div class="moment-chip"><span style="color:var(--accent-ink)">●</span> Moment 1: Recipient Lookup</div>
+    <div class="moment-chip"><span style="color:var(--accent-2)">●</span> Moment 2: Pre-MPIN Confirmation</div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="../motion.js"></script>
+</body>
+</html>
